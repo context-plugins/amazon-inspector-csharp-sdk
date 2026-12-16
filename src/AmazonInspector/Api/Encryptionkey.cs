@@ -56,6 +56,32 @@ public sealed class Encryptionkey
             cancellationToken);
 
     /// <summary>
+    /// Get Encryption Key
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetEncryptionKeyResponse"/> of <see cref="GetEncryptionKeyError"/> instance.</returns>
+    /// <remarks>
+    /// Gets an encryption key.
+    /// </remarks>
+    public Task<ApiResult<GetEncryptionKeyResponse, GetEncryptionKeyError>> GetEncryptionKeyAsResult(GetEncryptionKeyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/encryptionkey/get"),
+            [],
+            [new Param("scanType", request.ScanType), new Param("resourceType", request.ResourceType)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetEncryptionKeyResponse>(),
+            GetEncryptionKeyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Reset Encryption Key
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class Encryptionkey
             cancellationToken);
 
     /// <summary>
+    /// Reset Encryption Key
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="ResetEncryptionKeyError"/> instance.</returns>
+    /// <remarks>
+    /// Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ResetEncryptionKeyError>> ResetEncryptionKeyAsResult(ResetEncryptionKeyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/encryptionkey/reset"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            ResetEncryptionKeyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Encryption Key
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class Encryptionkey
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/encryptionkey/update"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UpdateEncryptionKeyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Encryption Key
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UpdateEncryptionKeyError"/> instance.</returns>
+    /// <remarks>
+    /// Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateEncryptionKeyError>> UpdateEncryptionKeyAsResult(UpdateEncryptionKeyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/encryptionkey/update"),
             [],
             [],

@@ -52,4 +52,30 @@ public sealed class FreetrialinfoApi
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Batch Get Free Trial Info
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetFreeTrialInfoResponse"/> of <see cref="BatchGetFreeTrialInfoError"/> instance.</returns>
+    /// <remarks>
+    /// Gets free trial status for multiple Amazon Web Services accounts.
+    /// </remarks>
+    public Task<ApiResult<BatchGetFreeTrialInfoResponse, BatchGetFreeTrialInfoError>> BatchGetFreeTrialInfoAsResult(BatchGetFreeTrialInfoRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/freetrialinfo/batchget"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetFreeTrialInfoResponse>(),
+            BatchGetFreeTrialInfoError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

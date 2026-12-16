@@ -9,8 +9,9 @@ public record AwsConfigConnectorArnFilter
     /// <summary>
     /// The comparison operator for the Amazon Web Services Config connector ARN filter.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The Amazon Web Services Config connector ARN value to filter by.

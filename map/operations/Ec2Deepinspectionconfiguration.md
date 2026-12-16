@@ -11,6 +11,7 @@ Accessor: `client.Ec2Deepinspectionconfiguration` · Source: `src/AmazonInspecto
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetEc2DeepInspectionConfiguration(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetEc2DeepInspectionConfigurationResponse`
+- **Result**: `Task<ApiResult<GetEc2DeepInspectionConfigurationResponse, GetEc2DeepInspectionConfigurationError>> GetEc2DeepInspectionConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEc2DeepInspectionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Ec2Deepinspectionconfiguration` · Source: `src/AmazonInspecto
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateEc2DeepInspectionConfiguration(UpdateEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateEc2DeepInspectionConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateEc2DeepInspectionConfigurationResponse, UpdateEc2DeepInspectionConfigurationError>> UpdateEc2DeepInspectionConfigurationAsResult(UpdateEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateEc2DeepInspectionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Ec2Deepinspectionconfiguration` · Source: `src/AmazonInspecto
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateOrgEc2DeepInspectionConfiguration(UpdateOrgEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateOrgEc2DeepInspectionConfigurationError>> UpdateOrgEc2DeepInspectionConfigurationAsResult(UpdateOrgEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOrgEc2DeepInspectionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

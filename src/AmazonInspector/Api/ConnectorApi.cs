@@ -56,6 +56,32 @@ public sealed class ConnectorApi
             cancellationToken);
 
     /// <summary>
+    /// Create Connector
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateConnectorResponse"/> of <see cref="CreateConnectorError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning.
+    /// </remarks>
+    public Task<ApiResult<CreateConnectorResponse, CreateConnectorError>> CreateConnectorAsResult(CreateConnectorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/connector/create"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateConnectorResponse>(),
+            CreateConnectorError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Connector
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class ConnectorApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/connector/delete"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteConnectorError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Connector
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteConnectorError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a connector from your account.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteConnectorError>> DeleteConnectorAsResult(DeleteConnectorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/connector/delete"),
             [],
             [],
@@ -110,6 +162,32 @@ public sealed class ConnectorApi
             cancellationToken);
 
     /// <summary>
+    /// List Connectors
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListConnectorsResponse"/> of <see cref="ListConnectorsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists connectors in your account. Results are paginated. Use the nextToken parameter to retrieve the next page of results.
+    /// </remarks>
+    public Task<ApiResult<ListConnectorsResponse, ListConnectorsError>> ListConnectorsAsResult(ListConnectorsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/connector/list"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListConnectorsResponse>(),
+            ListConnectorsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Connector
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class ConnectorApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/connector/update"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateConnectorResponse>(),
+            UpdateConnectorError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Connector
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateConnectorResponse"/> of <see cref="UpdateConnectorError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the description or provider-specific configuration details of an existing connector.
+    /// </remarks>
+    public Task<ApiResult<UpdateConnectorResponse, UpdateConnectorError>> UpdateConnectorAsResult(UpdateConnectorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/connector/update"),
             [],
             [],

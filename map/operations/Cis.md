@@ -11,6 +11,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCisScanConfiguration(CreateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCisScanConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateCisScanConfigurationResponse, CreateCisScanConfigurationError>> CreateCisScanConfigurationAsResult(CreateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCisScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteCisScanConfiguration(DeleteCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteCisScanConfigurationResponse`
+- **Result**: `Task<ApiResult<DeleteCisScanConfigurationResponse, DeleteCisScanConfigurationError>> DeleteCisScanConfigurationAsResult(DeleteCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCisScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCisScanReport(GetCisScanReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCisScanReportResponse`
+- **Result**: `Task<ApiResult<GetCisScanReportResponse, GetCisScanReportError>> GetCisScanReportAsResult(GetCisScanReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCisScanReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCisScanResultDetails(GetCisScanResultDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCisScanResultDetailsResponse`
+- **Result**: `Task<ApiResult<GetCisScanResultDetailsResponse, GetCisScanResultDetailsError>> GetCisScanResultDetailsAsResult(GetCisScanResultDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCisScanResultDetailsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCisScanConfigurations(ListCisScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCisScanConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListCisScanConfigurationsResponse, ListCisScanConfigurationsError>> ListCisScanConfigurationsAsResult(ListCisScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCisScanConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCisScanResultsAggregatedByChecks(ListCisScanResultsAggregatedByChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCisScanResultsAggregatedByChecksResponse`
+- **Result**: `Task<ApiResult<ListCisScanResultsAggregatedByChecksResponse, ListCisScanResultsAggregatedByChecksError>> ListCisScanResultsAggregatedByChecksAsResult(ListCisScanResultsAggregatedByChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCisScanResultsAggregatedByChecksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -126,6 +132,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCisScanResultsAggregatedByTargetResource(ListCisScanResultsAggregatedByTargetResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCisScanResultsAggregatedByTargetResourceResponse`
+- **Result**: `Task<ApiResult<ListCisScanResultsAggregatedByTargetResourceResponse, ListCisScanResultsAggregatedByTargetResourceError>> ListCisScanResultsAggregatedByTargetResourceAsResult(ListCisScanResultsAggregatedByTargetResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCisScanResultsAggregatedByTargetResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +152,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCisScans(ListCisScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCisScansResponse`
+- **Result**: `Task<ApiResult<ListCisScansResponse, ListCisScansError>> ListCisScansAsResult(ListCisScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCisScansError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -164,6 +172,7 @@ Accessor: `client.Cis` · Source: `src/AmazonInspector/Api/Cis.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateCisScanConfiguration(UpdateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateCisScanConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateCisScanConfigurationResponse, UpdateCisScanConfigurationError>> UpdateCisScanConfigurationAsResult(UpdateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCisScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

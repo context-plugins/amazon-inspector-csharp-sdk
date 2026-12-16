@@ -11,6 +11,7 @@ Accessor: `client.Reporting` · Source: `src/AmazonInspector/Api/Reporting.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `CancelFindingsReport(CancelFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CancelFindingsReportResponse`
+- **Result**: `Task<ApiResult<CancelFindingsReportResponse, CancelFindingsReportError>> CancelFindingsReportAsResult(CancelFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelFindingsReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Reporting` · Source: `src/AmazonInspector/Api/Reporting.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateFindingsReport(CreateFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateFindingsReportResponse`
+- **Result**: `Task<ApiResult<CreateFindingsReportResponse, CreateFindingsReportError>> CreateFindingsReportAsResult(CreateFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFindingsReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Reporting` · Source: `src/AmazonInspector/Api/Reporting.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetFindingsReportStatus2(GetFindingsReportStatus2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetFindingsReportStatusResponse`
+- **Result**: `Task<ApiResult<GetFindingsReportStatusResponse, GetFindingsReportStatus2Error>> GetFindingsReportStatus2AsResult(GetFindingsReportStatus2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindingsReportStatus2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

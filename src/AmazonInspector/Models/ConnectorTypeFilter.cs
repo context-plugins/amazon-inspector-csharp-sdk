@@ -10,8 +10,9 @@ public record ConnectorTypeFilter
     /// <summary>
     /// The comparison operator for the connector type filter.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The connector type value to filter by.

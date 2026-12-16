@@ -13,6 +13,7 @@ Accessor: `client.AssessmentTargetApi` · Source: `src/AmazonInspector/Api/Asses
 - **Signature**: `CreateAssessmentTarget(CreateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateAssessmentTargetError>> CreateAssessmentTargetAsResult(CreateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAssessmentTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.AssessmentTargetApi` · Source: `src/AmazonInspector/Api/Asses
 - **Signature**: `DeleteAssessmentTarget(DeleteAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAssessmentTargetError>> DeleteAssessmentTargetAsResult(DeleteAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAssessmentTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.AssessmentTargetApi` · Source: `src/AmazonInspector/Api/Asses
 - **Signature**: `DescribeAssessmentTargets(DescribeAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAssessmentTargetsError>> DescribeAssessmentTargetsAsResult(DescribeAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssessmentTargetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.AssessmentTargetApi` · Source: `src/AmazonInspector/Api/Asses
 - **Signature**: `ListAssessmentTargets(ListAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAssessmentTargetsError>> ListAssessmentTargetsAsResult(ListAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssessmentTargetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.AssessmentTargetApi` · Source: `src/AmazonInspector/Api/Asses
 - **Signature**: `UpdateAssessmentTarget(UpdateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateAssessmentTargetError>> UpdateAssessmentTargetAsResult(UpdateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAssessmentTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -52,4 +52,30 @@ public sealed class Vulnerabilities
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Search Vulnerabilities
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SearchVulnerabilitiesResponse"/> of <see cref="SearchVulnerabilitiesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists Amazon Inspector coverage details for a specific vulnerability.
+    /// </remarks>
+    public Task<ApiResult<SearchVulnerabilitiesResponse, SearchVulnerabilitiesError>> SearchVulnerabilitiesAsResult(SearchVulnerabilitiesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/vulnerabilities/search"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SearchVulnerabilitiesResponse>(),
+            SearchVulnerabilitiesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

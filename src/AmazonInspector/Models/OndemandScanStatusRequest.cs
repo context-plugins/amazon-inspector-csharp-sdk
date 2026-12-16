@@ -29,8 +29,9 @@ public record OndemandScanStatusRequest
     /// <summary>
     /// The type of the resource whose on-demand scan status is being requested.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("resourceType")]
-    public string ResourceType { get; } = "AMI";
+    public string ResourceType { get; private init; } = "AMI";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

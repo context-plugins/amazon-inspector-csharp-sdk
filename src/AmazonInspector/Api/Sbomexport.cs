@@ -54,6 +54,32 @@ public sealed class Sbomexport
             cancellationToken);
 
     /// <summary>
+    /// Cancel Sbom Export
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CancelSbomExportResponse"/> of <see cref="CancelSbomExportError"/> instance.</returns>
+    /// <remarks>
+    /// Cancels a software bill of materials (SBOM) report.
+    /// </remarks>
+    public Task<ApiResult<CancelSbomExportResponse, CancelSbomExportError>> CancelSbomExportAsResult(CancelSbomExportRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/sbomexport/cancel"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CancelSbomExportResponse>(),
+            CancelSbomExportError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create Sbom Export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Sbomexport
             cancellationToken);
 
     /// <summary>
+    /// Create Sbom Export
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateSbomExportResponse"/> of <see cref="CreateSbomExportError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a software bill of materials (SBOM) report.
+    /// </remarks>
+    public Task<ApiResult<CreateSbomExportResponse, CreateSbomExportError>> CreateSbomExportAsResult(CreateSbomExportRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/sbomexport/create"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateSbomExportResponse>(),
+            CreateSbomExportError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Sbom Export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Sbomexport
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/sbomexport/get"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GetSbomExportResponse>(),
+            GetSbomExportError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Sbom Export
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetSbomExportResponse"/> of <see cref="GetSbomExportError"/> instance.</returns>
+    /// <remarks>
+    /// Gets details of a software bill of materials (SBOM) report.
+    /// </remarks>
+    public Task<ApiResult<GetSbomExportResponse, GetSbomExportError>> GetSbomExportAsResult(GetSbomExportRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/sbomexport/get"),
             [],
             [],

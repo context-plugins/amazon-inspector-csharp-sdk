@@ -30,8 +30,9 @@ public record GetOnDemandScanStatusResponse
     /// <summary>
     /// The type of the resource that was scanned.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("resourceType")]
-    public string ResourceType { get; } = "AMI";
+    public string ResourceType { get; private init; } = "AMI";
 
     /// <summary>
     /// The current status of the on-demand scan.

@@ -9,8 +9,9 @@ public record ConnectorArnFilter
     /// <summary>
     /// The comparison operator for the connector ARN filter.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The connector ARN value to filter by.

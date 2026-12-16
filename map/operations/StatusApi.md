@@ -11,6 +11,7 @@ Accessor: `client.StatusApi` · Source: `src/AmazonInspector/Api/StatusApi.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetAccountStatus(BatchGetAccountStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetAccountStatusResponse`
+- **Result**: `Task<ApiResult<BatchGetAccountStatusResponse, BatchGetAccountStatusError>> BatchGetAccountStatusAsResult(BatchGetAccountStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetAccountStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

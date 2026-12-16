@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<ListAccountPermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accountpermissions.ListAccountPermissionsAsResult(new ListAccountPermissionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccountPermissionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<ListAccountPermissionsError> ex)
 **OnSuccess**: <code>[ListAccountPermissionsResponse](src/AmazonInspector/Models/ListAccountPermissionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListAccountPermissionsError](src/AmazonInspector/Errors/ListAccountPermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccountPermissionsResponse, ListAccountPermissionsError&gt;&gt; ListAccountPermissionsAsResult(ListAccountPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +147,29 @@ catch (ApiException<DeleteAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentRunApi.DeleteAssessmentRunAsResult(new DeleteAssessmentRunOperationRequest
+{
+    XAmzTarget = XAmzTarget.InspectorServiceDeleteAssessmentRun,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +188,8 @@ catch (ApiException<DeleteAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentRunError](src/AmazonInspector/Errors/DeleteAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAssessmentRunError&gt;&gt; DeleteAssessmentRunAsResult(DeleteAssessmentRunOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -189,6 +240,29 @@ catch (ApiException<DescribeAssessmentRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentRunApi.DescribeAssessmentRunsAsResult(new DescribeAssessmentRunsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeAssessmentRuns.InspectorServiceDescribeAssessmentRuns,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -207,6 +281,8 @@ catch (ApiException<DescribeAssessmentRunsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeAssessmentRunsError](src/AmazonInspector/Errors/DescribeAssessmentRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAssessmentRunsError&gt;&gt; DescribeAssessmentRunsAsResult(DescribeAssessmentRunsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -257,6 +333,29 @@ catch (ApiException<ListAssessmentRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentRunApi.ListAssessmentRunsAsResult(new ListAssessmentRunsOperationRequest
+{
+    XAmzTarget = XAmzTargetListAssessmentRuns.InspectorServiceListAssessmentRuns,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -275,6 +374,8 @@ catch (ApiException<ListAssessmentRunsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentRunsError](src/AmazonInspector/Errors/ListAssessmentRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAssessmentRunsError&gt;&gt; ListAssessmentRunsAsResult(ListAssessmentRunsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -325,6 +426,29 @@ catch (ApiException<StartAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentRunApi.StartAssessmentRunAsResult(new StartAssessmentRunOperationRequest
+{
+    XAmzTarget = XAmzTargetStartAssessmentRun.InspectorServiceStartAssessmentRun,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -343,6 +467,8 @@ catch (ApiException<StartAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StartAssessmentRunError](src/AmazonInspector/Errors/StartAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartAssessmentRunError&gt;&gt; StartAssessmentRunAsResult(StartAssessmentRunOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -393,6 +519,29 @@ catch (ApiException<StopAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentRunApi.StopAssessmentRunAsResult(new StopAssessmentRunOperationRequest
+{
+    XAmzTarget = XAmzTargetStopAssessmentRun.InspectorServiceStopAssessmentRun,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -411,6 +560,8 @@ catch (ApiException<StopAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StopAssessmentRunError](src/AmazonInspector/Errors/StopAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopAssessmentRunError&gt;&gt; StopAssessmentRunAsResult(StopAssessmentRunOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -465,6 +616,29 @@ catch (ApiException<CreateAssessmentTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTargetApi.CreateAssessmentTargetAsResult(new CreateAssessmentTargetOperationRequest
+{
+    XAmzTarget = XAmzTargetInspector2AssessmentTargetApi.InspectorServiceCreateAssessmentTarget,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -483,6 +657,8 @@ catch (ApiException<CreateAssessmentTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateAssessmentTargetError](src/AmazonInspector/Errors/CreateAssessmentTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAssessmentTargetError&gt;&gt; CreateAssessmentTargetAsResult(CreateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -533,6 +709,29 @@ catch (ApiException<DeleteAssessmentTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTargetApi.DeleteAssessmentTargetAsResult(new DeleteAssessmentTargetOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteAssessmentTarget.InspectorServiceDeleteAssessmentTarget,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -551,6 +750,8 @@ catch (ApiException<DeleteAssessmentTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentTargetError](src/AmazonInspector/Errors/DeleteAssessmentTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAssessmentTargetError&gt;&gt; DeleteAssessmentTargetAsResult(DeleteAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -601,6 +802,30 @@ catch (ApiException<DescribeAssessmentTargetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTargetApi.DescribeAssessmentTargetsAsResult(
+    new DescribeAssessmentTargetsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeAssessmentTargets.InspectorServiceDescribeAssessmentTargets,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -619,6 +844,8 @@ catch (ApiException<DescribeAssessmentTargetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeAssessmentTargetsError](src/AmazonInspector/Errors/DescribeAssessmentTargetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAssessmentTargetsError&gt;&gt; DescribeAssessmentTargetsAsResult(DescribeAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -669,6 +896,29 @@ catch (ApiException<ListAssessmentTargetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTargetApi.ListAssessmentTargetsAsResult(new ListAssessmentTargetsOperationRequest
+{
+    XAmzTarget = XAmzTargetListAssessmentTargets.InspectorServiceListAssessmentTargets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -687,6 +937,8 @@ catch (ApiException<ListAssessmentTargetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentTargetsError](src/AmazonInspector/Errors/ListAssessmentTargetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAssessmentTargetsError&gt;&gt; ListAssessmentTargetsAsResult(ListAssessmentTargetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -737,6 +989,29 @@ catch (ApiException<UpdateAssessmentTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTargetApi.UpdateAssessmentTargetAsResult(new UpdateAssessmentTargetOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateAssessmentTarget.InspectorServiceUpdateAssessmentTarget,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -755,6 +1030,8 @@ catch (ApiException<UpdateAssessmentTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentTargetError](src/AmazonInspector/Errors/UpdateAssessmentTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAssessmentTargetError&gt;&gt; UpdateAssessmentTargetAsResult(UpdateAssessmentTargetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -809,6 +1086,30 @@ catch (ApiException<CreateAssessmentTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTemplateApi.CreateAssessmentTemplateAsResult(
+    new CreateAssessmentTemplateOperationRequest
+    {
+        XAmzTarget = XAmzTargetInspector2AssessmentTemplateApi.InspectorServiceCreateAssessmentTemplate,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -827,6 +1128,8 @@ catch (ApiException<CreateAssessmentTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateAssessmentTemplateError](src/AmazonInspector/Errors/CreateAssessmentTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAssessmentTemplateError&gt;&gt; CreateAssessmentTemplateAsResult(CreateAssessmentTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -877,6 +1180,30 @@ catch (ApiException<DeleteAssessmentTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTemplateApi.DeleteAssessmentTemplateAsResult(
+    new DeleteAssessmentTemplateOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteAssessmentTemplate.InspectorServiceDeleteAssessmentTemplate,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -895,6 +1222,8 @@ catch (ApiException<DeleteAssessmentTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentTemplateError](src/AmazonInspector/Errors/DeleteAssessmentTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAssessmentTemplateError&gt;&gt; DeleteAssessmentTemplateAsResult(DeleteAssessmentTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -945,6 +1274,30 @@ catch (ApiException<DescribeAssessmentTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTemplateApi.DescribeAssessmentTemplatesAsResult(
+    new DescribeAssessmentTemplatesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeAssessmentTemplates.InspectorServiceDescribeAssessmentTemplates,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -963,6 +1316,8 @@ catch (ApiException<DescribeAssessmentTemplatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeAssessmentTemplatesError](src/AmazonInspector/Errors/DescribeAssessmentTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAssessmentTemplatesError&gt;&gt; DescribeAssessmentTemplatesAsResult(DescribeAssessmentTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1013,6 +1368,30 @@ catch (ApiException<ListAssessmentTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssessmentTemplateApi.ListAssessmentTemplatesAsResult(
+    new ListAssessmentTemplatesOperationRequest
+    {
+        XAmzTarget = XAmzTargetListAssessmentTemplates.InspectorServiceListAssessmentTemplates,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1031,6 +1410,8 @@ catch (ApiException<ListAssessmentTemplatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentTemplatesError](src/AmazonInspector/Errors/ListAssessmentTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAssessmentTemplatesError&gt;&gt; ListAssessmentTemplatesAsResult(ListAssessmentTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1099,6 +1480,46 @@ catch (ApiException<CreateCisScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.CreateCisScanConfigurationAsResult(new CreateCisScanConfigurationRequest
+{
+    Body = new CisScanConfigurationCreateRequest
+    {
+        ScanName = "sample",
+        SecurityLevel = SecurityLevelVariantLenxao.Level1,
+        Schedule = new Schedule
+        {
+            Daily = new DailySchedule { StartTime = new Time { TimeOfDay = "12:34", Timezone = "UTC" } },
+        },
+        Targets = new CreateCisTargets
+        {
+            AccountIds = ["SELF"],
+            TargetResourceTags = new Dictionary<string, JsonElement>(),
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCisScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1117,6 +1538,8 @@ catch (ApiException<CreateCisScanConfigurationError> ex)
 **OnSuccess**: <code>[CreateCisScanConfigurationResponse](src/AmazonInspector/Models/CreateCisScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateCisScanConfigurationError](src/AmazonInspector/Errors/CreateCisScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCisScanConfigurationResponse, CreateCisScanConfigurationError&gt;&gt; CreateCisScanConfigurationAsResult(CreateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1171,6 +1594,36 @@ catch (ApiException<DeleteCisScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.DeleteCisScanConfigurationAsResult(new DeleteCisScanConfigurationRequest
+{
+    Body = new DeleteCisScanConfigurationResponse
+    {
+        ScanConfigurationArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-configuration/624b746d-e080-44ae-8c1d-48e653365a38",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCisScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1189,6 +1642,8 @@ catch (ApiException<DeleteCisScanConfigurationError> ex)
 **OnSuccess**: <code>[DeleteCisScanConfigurationResponse](src/AmazonInspector/Models/DeleteCisScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteCisScanConfigurationError](src/AmazonInspector/Errors/DeleteCisScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCisScanConfigurationResponse, DeleteCisScanConfigurationError&gt;&gt; DeleteCisScanConfigurationAsResult(DeleteCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1244,6 +1699,37 @@ catch (ApiException<GetCisScanReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.GetCisScanReportAsResult(new GetCisScanReportRequest
+{
+    Body = new CisScanReportGetRequest
+    {
+        ScanArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-scan/624b746d-e080-44ae-8c1d-48e653365a38",
+        ReportFormat = ReportFormat.Pdf,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCisScanReportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1262,6 +1748,8 @@ catch (ApiException<GetCisScanReportError> ex)
 **OnSuccess**: <code>[GetCisScanReportResponse](src/AmazonInspector/Models/GetCisScanReportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetCisScanReportError](src/AmazonInspector/Errors/GetCisScanReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCisScanReportResponse, GetCisScanReportError&gt;&gt; GetCisScanReportAsResult(GetCisScanReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1318,6 +1806,38 @@ catch (ApiException<GetCisScanResultDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.GetCisScanResultDetailsAsResult(new GetCisScanResultDetailsRequest
+{
+    Body = new CisScanResultDetailsGetRequest
+    {
+        ScanArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-scan/624b746d-e080-44ae-8c1d-48e653365a38",
+        TargetResourceId = "i-12341234",
+        AccountId = "123412341234",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCisScanResultDetailsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1336,6 +1856,8 @@ catch (ApiException<GetCisScanResultDetailsError> ex)
 **OnSuccess**: <code>[GetCisScanResultDetailsResponse](src/AmazonInspector/Models/GetCisScanResultDetailsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetCisScanResultDetailsError](src/AmazonInspector/Errors/GetCisScanResultDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCisScanResultDetailsResponse, GetCisScanResultDetailsError&gt;&gt; GetCisScanResultDetailsAsResult(GetCisScanResultDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1387,6 +1909,33 @@ catch (ApiException<ListCisScanConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.ListCisScanConfigurationsAsResult(new ListCisScanConfigurationsRequest
+{
+    Body = new CisScanConfigurationListRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCisScanConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1405,6 +1954,8 @@ catch (ApiException<ListCisScanConfigurationsError> ex)
 **OnSuccess**: <code>[ListCisScanConfigurationsResponse](src/AmazonInspector/Models/ListCisScanConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCisScanConfigurationsError](src/AmazonInspector/Errors/ListCisScanConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCisScanConfigurationsResponse, ListCisScanConfigurationsError&gt;&gt; ListCisScanConfigurationsAsResult(ListCisScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1459,6 +2010,37 @@ catch (ApiException<ListCisScanResultsAggregatedByChecksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.ListCisScanResultsAggregatedByChecksAsResult(
+    new ListCisScanResultsAggregatedByChecksRequest
+    {
+        Body = new CisScanResultCheckListRequest
+        {
+            ScanArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-scan/624b746d-e080-44ae-8c1d-48e653365a38",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCisScanResultsAggregatedByChecksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1477,6 +2059,8 @@ catch (ApiException<ListCisScanResultsAggregatedByChecksError> ex)
 **OnSuccess**: <code>[ListCisScanResultsAggregatedByChecksResponse](src/AmazonInspector/Models/ListCisScanResultsAggregatedByChecksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCisScanResultsAggregatedByChecksError](src/AmazonInspector/Errors/ListCisScanResultsAggregatedByChecksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCisScanResultsAggregatedByChecksResponse, ListCisScanResultsAggregatedByChecksError&gt;&gt; ListCisScanResultsAggregatedByChecksAsResult(ListCisScanResultsAggregatedByChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1532,6 +2116,37 @@ catch (ApiException<ListCisScanResultsAggregatedByTargetResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.ListCisScanResultsAggregatedByTargetResourceAsResult(
+    new ListCisScanResultsAggregatedByTargetResourceRequest
+    {
+        Body = new CisScanResultResourceListRequest
+        {
+            ScanArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-scan/624b746d-e080-44ae-8c1d-48e653365a38",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCisScanResultsAggregatedByTargetResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1550,6 +2165,8 @@ catch (ApiException<ListCisScanResultsAggregatedByTargetResourceError> ex)
 **OnSuccess**: <code>[ListCisScanResultsAggregatedByTargetResourceResponse](src/AmazonInspector/Models/ListCisScanResultsAggregatedByTargetResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCisScanResultsAggregatedByTargetResourceError](src/AmazonInspector/Errors/ListCisScanResultsAggregatedByTargetResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCisScanResultsAggregatedByTargetResourceResponse, ListCisScanResultsAggregatedByTargetResourceError&gt;&gt; ListCisScanResultsAggregatedByTargetResourceAsResult(ListCisScanResultsAggregatedByTargetResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1598,6 +2215,30 @@ catch (ApiException<ListCisScansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.ListCisScansAsResult(new ListCisScansRequest { Body = new CisScanListRequest() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCisScansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1616,6 +2257,8 @@ catch (ApiException<ListCisScansError> ex)
 **OnSuccess**: <code>[ListCisScansResponse](src/AmazonInspector/Models/ListCisScansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCisScansError](src/AmazonInspector/Errors/ListCisScansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCisScansResponse, ListCisScansError&gt;&gt; ListCisScansAsResult(ListCisScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1681,6 +2324,47 @@ catch (ApiException<UpdateCisScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cis.UpdateCisScanConfigurationAsResult(new UpdateCisScanConfigurationRequest
+{
+    Body = new CisScanConfigurationUpdateRequest
+    {
+        ScanConfigurationArn = "arn:aws:inspector2:us-east-1:123412341234:owner/123412341234/cis-configuration/624b746d-e080-44ae-8c1d-48e653365a38",
+        ScanName = "sample_new",
+        SecurityLevel = SecurityLevelVariantLenxao.Level2,
+        Schedule = new Schedule
+        {
+            Daily = new DailySchedule { StartTime = new Time { TimeOfDay = "12:56", Timezone = "UTC" } },
+        },
+        Targets = new UpdateCisTargets
+        {
+            AccountIds = ["SELF"],
+            TargetResourceTags = new Dictionary<string, JsonElement>(),
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCisScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1699,6 +2383,8 @@ catch (ApiException<UpdateCisScanConfigurationError> ex)
 **OnSuccess**: <code>[UpdateCisScanConfigurationResponse](src/AmazonInspector/Models/UpdateCisScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateCisScanConfigurationError](src/AmazonInspector/Errors/UpdateCisScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCisScanConfigurationResponse, UpdateCisScanConfigurationError&gt;&gt; UpdateCisScanConfigurationAsResult(UpdateCisScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1758,6 +2444,37 @@ catch (ApiException<SendCisSessionHealthError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cissession.SendCisSessionHealthAsResult(new SendCisSessionHealthRequest
+{
+    Body = new CissessionHealthSendRequest
+    {
+        ScanJobId = "624b746d-e080-44ae-8c1d-48e653365a38",
+        SessionToken = "624b746d-e080-44ae-8c1d-48e653365a31",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1776,6 +2493,8 @@ catch (ApiException<SendCisSessionHealthError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[SendCisSessionHealthError](src/AmazonInspector/Errors/SendCisSessionHealthError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendCisSessionHealthError&gt;&gt; SendCisSessionHealthAsResult(SendCisSessionHealthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1824,6 +2543,30 @@ catch (ApiException<SendCisSessionTelemetryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cissession.SendCisSessionTelemetryAsResult(new SendCisSessionTelemetryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1842,6 +2585,8 @@ catch (ApiException<SendCisSessionTelemetryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[SendCisSessionTelemetryError](src/AmazonInspector/Errors/SendCisSessionTelemetryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendCisSessionTelemetryError&gt;&gt; SendCisSessionTelemetryAsResult(SendCisSessionTelemetryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1897,6 +2642,37 @@ catch (ApiException<StartCisSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cissession.StartCisSessionAsResult(new StartCisSessionRequest
+{
+    Body = new CissessionStartRequest
+    {
+        ScanJobId = "624b746d-e080-44ae-8c1d-48e653365a38",
+        Message = new StartCisSessionMessage { SessionToken = "624b746d-e080-44ae-8c1d-48e653365a31" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1915,6 +2691,8 @@ catch (ApiException<StartCisSessionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StartCisSessionError](src/AmazonInspector/Errors/StartCisSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartCisSessionError&gt;&gt; StartCisSessionAsResult(StartCisSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1989,6 +2767,56 @@ catch (ApiException<StopCisSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cissession.StopCisSessionAsResult(new StopCisSessionRequest
+{
+    Body = new CissessionStopRequest
+    {
+        ScanJobId = "624b746d-e080-44ae-8c1d-48e653365a38",
+        SessionToken = "624b746d-e080-44ae-8c1d-48e653365a31",
+        Message = new StopCisSessionMessage
+        {
+            Status = StatusStopCisSessionMessage.Failed,
+            Reason = "Failure Reason",
+            Progress = new StopCisMessageProgress
+            {
+                TotalChecks = 10,
+                SuccessfulChecks = 5,
+                FailedChecks = 0,
+                NotEvaluatedChecks = 2,
+                UnknownChecks = 0,
+                NotApplicableChecks = 0,
+                InformationalChecks = 1,
+                ErrorChecks = 1,
+            },
+            ComputePlatform = new ComputePlatform { Vendor = "canonical", Product = "ubuntu", Version = "20.04" },
+            BenchmarkVersion = "2.0.0",
+            BenchmarkProfile = "xccdf_org.cisecurity.benchmarks_profile_Level_1",
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2007,6 +2835,8 @@ catch (ApiException<StopCisSessionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StopCisSessionError](src/AmazonInspector/Errors/StopCisSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopCisSessionError&gt;&gt; StopCisSessionAsResult(StopCisSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2060,6 +2890,31 @@ catch (ApiException<BatchAssociateCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.BatchAssociateCodeSecurityScanConfigurationAsResult(
+    new BatchAssociateCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2078,6 +2933,8 @@ catch (ApiException<BatchAssociateCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[BatchAssociateCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/BatchAssociateCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/BatchAssociateCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateCodeSecurityScanConfigurationResponse, BatchAssociateCodeSecurityScanConfigurationError&gt;&gt; BatchAssociateCodeSecurityScanConfigurationAsResult(BatchAssociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2127,6 +2984,31 @@ catch (ApiException<BatchDisassociateCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.BatchDisassociateCodeSecurityScanConfigurationAsResult(
+    new BatchDisassociateCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2145,6 +3027,8 @@ catch (ApiException<BatchDisassociateCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[BatchDisassociateCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/BatchDisassociateCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/BatchDisassociateCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateCodeSecurityScanConfigurationResponse, BatchDisassociateCodeSecurityScanConfigurationError&gt;&gt; BatchDisassociateCodeSecurityScanConfigurationAsResult(BatchDisassociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2193,6 +3077,31 @@ catch (ApiException<CreateCodeSecurityIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.CreateCodeSecurityIntegrationAsResult(
+    new CreateCodeSecurityIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCodeSecurityIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2211,6 +3120,8 @@ catch (ApiException<CreateCodeSecurityIntegrationError> ex)
 **OnSuccess**: <code>[CreateCodeSecurityIntegrationResponse](src/AmazonInspector/Models/CreateCodeSecurityIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateCodeSecurityIntegrationError](src/AmazonInspector/Errors/CreateCodeSecurityIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCodeSecurityIntegrationResponse, CreateCodeSecurityIntegrationError&gt;&gt; CreateCodeSecurityIntegrationAsResult(CreateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2260,6 +3171,31 @@ catch (ApiException<CreateCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.CreateCodeSecurityScanConfigurationAsResult(
+    new CreateCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2278,6 +3214,8 @@ catch (ApiException<CreateCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[CreateCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/CreateCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/CreateCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCodeSecurityScanConfigurationResponse, CreateCodeSecurityScanConfigurationError&gt;&gt; CreateCodeSecurityScanConfigurationAsResult(CreateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2326,6 +3264,31 @@ catch (ApiException<DeleteCodeSecurityIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.DeleteCodeSecurityIntegrationAsResult(
+    new DeleteCodeSecurityIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCodeSecurityIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2344,6 +3307,8 @@ catch (ApiException<DeleteCodeSecurityIntegrationError> ex)
 **OnSuccess**: <code>[DeleteCodeSecurityIntegrationResponse](src/AmazonInspector/Models/DeleteCodeSecurityIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteCodeSecurityIntegrationError](src/AmazonInspector/Errors/DeleteCodeSecurityIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCodeSecurityIntegrationResponse, DeleteCodeSecurityIntegrationError&gt;&gt; DeleteCodeSecurityIntegrationAsResult(DeleteCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2393,6 +3358,31 @@ catch (ApiException<DeleteCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.DeleteCodeSecurityScanConfigurationAsResult(
+    new DeleteCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2411,6 +3401,8 @@ catch (ApiException<DeleteCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[DeleteCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/DeleteCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/DeleteCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteCodeSecurityScanConfigurationResponse, DeleteCodeSecurityScanConfigurationError&gt;&gt; DeleteCodeSecurityScanConfigurationAsResult(DeleteCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2459,6 +3451,30 @@ catch (ApiException<GetCodeSecurityIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.GetCodeSecurityIntegrationAsResult(new GetCodeSecurityIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCodeSecurityIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2477,6 +3493,8 @@ catch (ApiException<GetCodeSecurityIntegrationError> ex)
 **OnSuccess**: <code>[GetCodeSecurityIntegrationResponse](src/AmazonInspector/Models/GetCodeSecurityIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetCodeSecurityIntegrationError](src/AmazonInspector/Errors/GetCodeSecurityIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCodeSecurityIntegrationResponse, GetCodeSecurityIntegrationError&gt;&gt; GetCodeSecurityIntegrationAsResult(GetCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2525,6 +3543,30 @@ catch (ApiException<GetCodeSecurityScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.GetCodeSecurityScanAsResult(new GetCodeSecurityScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCodeSecurityScanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2543,6 +3585,8 @@ catch (ApiException<GetCodeSecurityScanError> ex)
 **OnSuccess**: <code>[GetCodeSecurityScanResponse](src/AmazonInspector/Models/GetCodeSecurityScanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetCodeSecurityScanError](src/AmazonInspector/Errors/GetCodeSecurityScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCodeSecurityScanResponse, GetCodeSecurityScanError&gt;&gt; GetCodeSecurityScanAsResult(GetCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2592,6 +3636,31 @@ catch (ApiException<GetCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.GetCodeSecurityScanConfigurationAsResult(
+    new GetCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2610,6 +3679,8 @@ catch (ApiException<GetCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[GetCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/GetCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/GetCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCodeSecurityScanConfigurationResponse, GetCodeSecurityScanConfigurationError&gt;&gt; GetCodeSecurityScanConfigurationAsResult(GetCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2658,6 +3729,30 @@ catch (ApiException<ListCodeSecurityIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.ListCodeSecurityIntegrationsAsResult(new ListCodeSecurityIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCodeSecurityIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2676,6 +3771,8 @@ catch (ApiException<ListCodeSecurityIntegrationsError> ex)
 **OnSuccess**: <code>[ListCodeSecurityIntegrationsResponse](src/AmazonInspector/Models/ListCodeSecurityIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCodeSecurityIntegrationsError](src/AmazonInspector/Errors/ListCodeSecurityIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCodeSecurityIntegrationsResponse, ListCodeSecurityIntegrationsError&gt;&gt; ListCodeSecurityIntegrationsAsResult(ListCodeSecurityIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2725,6 +3822,31 @@ catch (ApiException<ListCodeSecurityScanConfigurationAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.ListCodeSecurityScanConfigurationAssociationsAsResult(
+    new ListCodeSecurityScanConfigurationAssociationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCodeSecurityScanConfigurationAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2743,6 +3865,8 @@ catch (ApiException<ListCodeSecurityScanConfigurationAssociationsError> ex)
 **OnSuccess**: <code>[ListCodeSecurityScanConfigurationAssociationsResponse](src/AmazonInspector/Models/ListCodeSecurityScanConfigurationAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCodeSecurityScanConfigurationAssociationsError](src/AmazonInspector/Errors/ListCodeSecurityScanConfigurationAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCodeSecurityScanConfigurationAssociationsResponse, ListCodeSecurityScanConfigurationAssociationsError&gt;&gt; ListCodeSecurityScanConfigurationAssociationsAsResult(ListCodeSecurityScanConfigurationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2792,6 +3916,31 @@ catch (ApiException<ListCodeSecurityScanConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.ListCodeSecurityScanConfigurationsAsResult(
+    new ListCodeSecurityScanConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCodeSecurityScanConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2810,6 +3959,8 @@ catch (ApiException<ListCodeSecurityScanConfigurationsError> ex)
 **OnSuccess**: <code>[ListCodeSecurityScanConfigurationsResponse](src/AmazonInspector/Models/ListCodeSecurityScanConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCodeSecurityScanConfigurationsError](src/AmazonInspector/Errors/ListCodeSecurityScanConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCodeSecurityScanConfigurationsResponse, ListCodeSecurityScanConfigurationsError&gt;&gt; ListCodeSecurityScanConfigurationsAsResult(ListCodeSecurityScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2858,6 +4009,30 @@ catch (ApiException<StartCodeSecurityScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.StartCodeSecurityScanAsResult(new StartCodeSecurityScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartCodeSecurityScanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2876,6 +4051,8 @@ catch (ApiException<StartCodeSecurityScanError> ex)
 **OnSuccess**: <code>[StartCodeSecurityScanResponse](src/AmazonInspector/Models/StartCodeSecurityScanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StartCodeSecurityScanError](src/AmazonInspector/Errors/StartCodeSecurityScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartCodeSecurityScanResponse, StartCodeSecurityScanError&gt;&gt; StartCodeSecurityScanAsResult(StartCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2924,6 +4101,31 @@ catch (ApiException<UpdateCodeSecurityIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.UpdateCodeSecurityIntegrationAsResult(
+    new UpdateCodeSecurityIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCodeSecurityIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2942,6 +4144,8 @@ catch (ApiException<UpdateCodeSecurityIntegrationError> ex)
 **OnSuccess**: <code>[UpdateCodeSecurityIntegrationResponse](src/AmazonInspector/Models/UpdateCodeSecurityIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateCodeSecurityIntegrationError](src/AmazonInspector/Errors/UpdateCodeSecurityIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCodeSecurityIntegrationResponse, UpdateCodeSecurityIntegrationError&gt;&gt; UpdateCodeSecurityIntegrationAsResult(UpdateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2991,6 +4195,31 @@ catch (ApiException<UpdateCodeSecurityScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesecurity.UpdateCodeSecurityScanConfigurationAsResult(
+    new UpdateCodeSecurityScanConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCodeSecurityScanConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3009,6 +4238,8 @@ catch (ApiException<UpdateCodeSecurityScanConfigurationError> ex)
 **OnSuccess**: <code>[UpdateCodeSecurityScanConfigurationResponse](src/AmazonInspector/Models/UpdateCodeSecurityScanConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateCodeSecurityScanConfigurationError](src/AmazonInspector/Errors/UpdateCodeSecurityScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCodeSecurityScanConfigurationResponse, UpdateCodeSecurityScanConfigurationError&gt;&gt; UpdateCodeSecurityScanConfigurationAsResult(UpdateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3061,6 +4292,30 @@ catch (ApiException<BatchGetCodeSnippetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Codesnippet.BatchGetCodeSnippetAsResult(new BatchGetCodeSnippetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetCodeSnippetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3079,6 +4334,8 @@ catch (ApiException<BatchGetCodeSnippetError> ex)
 **OnSuccess**: <code>[BatchGetCodeSnippetResponse](src/AmazonInspector/Models/BatchGetCodeSnippetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchGetCodeSnippetError](src/AmazonInspector/Errors/BatchGetCodeSnippetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetCodeSnippetResponse, BatchGetCodeSnippetError&gt;&gt; BatchGetCodeSnippetAsResult(BatchGetCodeSnippetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3131,6 +4388,30 @@ catch (ApiException<GetConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.GetConfigurationAsResult(new GetConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3149,6 +4430,8 @@ catch (ApiException<GetConfigurationError> ex)
 **OnSuccess**: <code>[GetConfigurationResponse](src/AmazonInspector/Models/GetConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetConfigurationError](src/AmazonInspector/Errors/GetConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConfigurationResponse, GetConfigurationError&gt;&gt; GetConfigurationAsResult(GetConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3197,6 +4480,30 @@ catch (ApiException<UpdateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.UpdateConfigurationAsResult(new UpdateConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3215,6 +4522,8 @@ catch (ApiException<UpdateConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateConfigurationError](src/AmazonInspector/Errors/UpdateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateConfigurationError&gt;&gt; UpdateConfigurationAsResult(UpdateConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3292,6 +4601,55 @@ catch (ApiException<CreateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectorApi.CreateConnectorAsResult(new CreateConnectorRequest
+{
+    Body = new ConnectorCreateRequest
+    {
+        Name = "my-azure-connector",
+        Description = "Azure subscription scanner",
+        ProviderDetail = new ProviderDetailCreate
+        {
+            Azure = new AzureProviderDetailCreate
+            {
+                AwsConfigConnectorArn = "arn:aws:config:us-east-1:123456789012:connector/azure/a7bc5463-04ce-4b52-901e-f26f7292a4a7/2fbed4bd-5b95-4947-a751-8defc76ecdae",
+                ScopeConfiguration = new AzureScopeConfigurationInput
+                {
+                    VmScanning = new ScopeConfigurationInput
+                    {
+                        ScopeType = ScopeType.Subscription,
+                        ScopeValues = ["552802f5-1492-4184-bbae-7291c9939b16"],
+                    },
+                },
+                AzureRegions = ["eastus"],
+                AutoInstallVmScanner = true,
+            },
+        },
+        Tags = new Dictionary<string, string> { ["env"] = "prod", ["owner"] = "security-team" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3310,6 +4668,8 @@ catch (ApiException<CreateConnectorError> ex)
 **OnSuccess**: <code>[CreateConnectorResponse](src/AmazonInspector/Models/CreateConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorError](src/AmazonInspector/Errors/CreateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateConnectorResponse, CreateConnectorError&gt;&gt; CreateConnectorAsResult(CreateConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3364,6 +4724,36 @@ catch (ApiException<DeleteConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectorApi.DeleteConnectorAsResult(new DeleteConnectorRequest
+{
+    Body = new ConnectorDeleteRequest
+    {
+        ConnectorArn = "arn:aws:inspector2:us-east-1:123456789012:connector/6ccf8549-b52b-57ca-bf52-a2266da3c53a",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3382,6 +4772,8 @@ catch (ApiException<DeleteConnectorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectorError](src/AmazonInspector/Errors/DeleteConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteConnectorError&gt;&gt; DeleteConnectorAsResult(DeleteConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3441,6 +4833,41 @@ catch (ApiException<ListConnectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectorApi.ListConnectorsAsResult(new ListConnectorsRequest
+{
+    Body = new ConnectorListRequest
+    {
+        MaxResults = 10,
+        FilterCriteria = new ConnectorFilterCriteria
+        {
+            ConnectorType = [new ConnectorTypeFilter { Value = ValueInspector2ConnectorApi.CustomerManaged }],
+            Provider = [new ProviderFilter()],
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3459,6 +4886,8 @@ catch (ApiException<ListConnectorsError> ex)
 **OnSuccess**: <code>[ListConnectorsResponse](src/AmazonInspector/Models/ListConnectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListConnectorsError](src/AmazonInspector/Errors/ListConnectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorsResponse, ListConnectorsError&gt;&gt; ListConnectorsAsResult(ListConnectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3517,6 +4946,40 @@ catch (ApiException<UpdateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConnectorApi.UpdateConnectorAsResult(new UpdateConnectorRequest
+{
+    Body = new ConnectorUpdateRequest
+    {
+        ConnectorArn = "arn:aws:inspector2:us-east-1:123456789012:connector/6ccf8549-b52b-57ca-bf52-a2266da3c53a",
+        ProviderDetail = new ProviderDetailUpdate
+        {
+            Azure = new AzureProviderDetailUpdate { AzureRegions = ["eastus", "westus"] },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateConnectorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3535,6 +4998,8 @@ catch (ApiException<UpdateConnectorError> ex)
 **OnSuccess**: <code>[UpdateConnectorResponse](src/AmazonInspector/Models/UpdateConnectorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorError](src/AmazonInspector/Errors/UpdateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateConnectorResponse, UpdateConnectorError&gt;&gt; UpdateConnectorAsResult(UpdateConnectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3587,6 +5052,30 @@ catch (ApiException<ListCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coverage.ListCoverageAsResult(new ListCoverageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3605,6 +5094,8 @@ catch (ApiException<ListCoverageError> ex)
 **OnSuccess**: <code>[ListCoverageResponse](src/AmazonInspector/Models/ListCoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCoverageError](src/AmazonInspector/Errors/ListCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoverageResponse, ListCoverageError&gt;&gt; ListCoverageAsResult(ListCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3653,6 +5144,30 @@ catch (ApiException<ListCoverageStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coverage.ListCoverageStatisticsAsResult(new ListCoverageStatisticsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCoverageStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3671,6 +5186,8 @@ catch (ApiException<ListCoverageStatisticsError> ex)
 **OnSuccess**: <code>[ListCoverageStatisticsResponse](src/AmazonInspector/Models/ListCoverageStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListCoverageStatisticsError](src/AmazonInspector/Errors/ListCoverageStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCoverageStatisticsResponse, ListCoverageStatisticsError&gt;&gt; ListCoverageStatisticsAsResult(ListCoverageStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3724,6 +5241,31 @@ catch (ApiException<DisableDelegatedAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegatedadminaccounts.DisableDelegatedAdminAccountAsResult(
+    new DisableDelegatedAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisableDelegatedAdminAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3742,6 +5284,8 @@ catch (ApiException<DisableDelegatedAdminAccountError> ex)
 **OnSuccess**: <code>[DisableDelegatedAdminAccountResponse](src/AmazonInspector/Models/DisableDelegatedAdminAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DisableDelegatedAdminAccountError](src/AmazonInspector/Errors/DisableDelegatedAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisableDelegatedAdminAccountResponse, DisableDelegatedAdminAccountError&gt;&gt; DisableDelegatedAdminAccountAsResult(DisableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3791,6 +5335,31 @@ catch (ApiException<EnableDelegatedAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegatedadminaccounts.EnableDelegatedAdminAccountAsResult(
+    new EnableDelegatedAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableDelegatedAdminAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3809,6 +5378,8 @@ catch (ApiException<EnableDelegatedAdminAccountError> ex)
 **OnSuccess**: <code>[EnableDelegatedAdminAccountResponse](src/AmazonInspector/Models/EnableDelegatedAdminAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[EnableDelegatedAdminAccountError](src/AmazonInspector/Errors/EnableDelegatedAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableDelegatedAdminAccountResponse, EnableDelegatedAdminAccountError&gt;&gt; EnableDelegatedAdminAccountAsResult(EnableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3857,6 +5428,30 @@ catch (ApiException<GetDelegatedAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegatedadminaccounts.GetDelegatedAdminAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDelegatedAdminAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3865,6 +5460,8 @@ catch (ApiException<GetDelegatedAdminAccountError> ex)
 **OnSuccess**: <code>[GetDelegatedAdminAccountResponse](src/AmazonInspector/Models/GetDelegatedAdminAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetDelegatedAdminAccountError](src/AmazonInspector/Errors/GetDelegatedAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDelegatedAdminAccountResponse, GetDelegatedAdminAccountError&gt;&gt; GetDelegatedAdminAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3914,6 +5511,31 @@ catch (ApiException<ListDelegatedAdminAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegatedadminaccounts.ListDelegatedAdminAccountsAsResult(
+    new ListDelegatedAdminAccountsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDelegatedAdminAccountsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3932,6 +5554,8 @@ catch (ApiException<ListDelegatedAdminAccountsError> ex)
 **OnSuccess**: <code>[ListDelegatedAdminAccountsResponse](src/AmazonInspector/Models/ListDelegatedAdminAccountsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListDelegatedAdminAccountsError](src/AmazonInspector/Errors/ListDelegatedAdminAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDelegatedAdminAccountsResponse, ListDelegatedAdminAccountsError&gt;&gt; ListDelegatedAdminAccountsAsResult(ListDelegatedAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3984,6 +5608,30 @@ catch (ApiException<DisableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Disable.DisableInvokeAsResult(new DisableOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4002,6 +5650,8 @@ catch (ApiException<DisableError> ex)
 **OnSuccess**: <code>[DisableResponse](src/AmazonInspector/Models/DisableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DisableError](src/AmazonInspector/Errors/DisableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisableResponse, DisableError&gt;&gt; DisableInvokeAsResult(DisableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4054,6 +5704,30 @@ catch (ApiException<GetEc2DeepInspectionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ec2Deepinspectionconfiguration.GetEc2DeepInspectionConfigurationAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEc2DeepInspectionConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -4062,6 +5736,8 @@ catch (ApiException<GetEc2DeepInspectionConfigurationError> ex)
 **OnSuccess**: <code>[GetEc2DeepInspectionConfigurationResponse](src/AmazonInspector/Models/GetEc2DeepInspectionConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetEc2DeepInspectionConfigurationError](src/AmazonInspector/Errors/GetEc2DeepInspectionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEc2DeepInspectionConfigurationResponse, GetEc2DeepInspectionConfigurationError&gt;&gt; GetEc2DeepInspectionConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4111,6 +5787,31 @@ catch (ApiException<UpdateEc2DeepInspectionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ec2Deepinspectionconfiguration.UpdateEc2DeepInspectionConfigurationAsResult(
+    new UpdateEc2DeepInspectionConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEc2DeepInspectionConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4129,6 +5830,8 @@ catch (ApiException<UpdateEc2DeepInspectionConfigurationError> ex)
 **OnSuccess**: <code>[UpdateEc2DeepInspectionConfigurationResponse](src/AmazonInspector/Models/UpdateEc2DeepInspectionConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateEc2DeepInspectionConfigurationError](src/AmazonInspector/Errors/UpdateEc2DeepInspectionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEc2DeepInspectionConfigurationResponse, UpdateEc2DeepInspectionConfigurationError&gt;&gt; UpdateEc2DeepInspectionConfigurationAsResult(UpdateEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4178,6 +5881,31 @@ catch (ApiException<UpdateOrgEc2DeepInspectionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ec2Deepinspectionconfiguration.UpdateOrgEc2DeepInspectionConfigurationAsResult(
+    new UpdateOrgEc2DeepInspectionConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4196,6 +5924,8 @@ catch (ApiException<UpdateOrgEc2DeepInspectionConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateOrgEc2DeepInspectionConfigurationError](src/AmazonInspector/Errors/UpdateOrgEc2DeepInspectionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateOrgEc2DeepInspectionConfigurationError&gt;&gt; UpdateOrgEc2DeepInspectionConfigurationAsResult(UpdateOrgEc2DeepInspectionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4249,6 +5979,31 @@ catch (ApiException<BatchGetMemberEc2DeepInspectionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ec2Deepinspectionstatus.BatchGetMemberEc2DeepInspectionStatusAsResult(
+    new BatchGetMemberEc2DeepInspectionStatusRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetMemberEc2DeepInspectionStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4267,6 +6022,8 @@ catch (ApiException<BatchGetMemberEc2DeepInspectionStatusError> ex)
 **OnSuccess**: <code>[BatchGetMemberEc2DeepInspectionStatusResponse](src/AmazonInspector/Models/BatchGetMemberEc2DeepInspectionStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchGetMemberEc2DeepInspectionStatusError](src/AmazonInspector/Errors/BatchGetMemberEc2DeepInspectionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetMemberEc2DeepInspectionStatusResponse, BatchGetMemberEc2DeepInspectionStatusError&gt;&gt; BatchGetMemberEc2DeepInspectionStatusAsResult(BatchGetMemberEc2DeepInspectionStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4316,6 +6073,31 @@ catch (ApiException<BatchUpdateMemberEc2DeepInspectionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ec2Deepinspectionstatus.BatchUpdateMemberEc2DeepInspectionStatusAsResult(
+    new BatchUpdateMemberEc2DeepInspectionStatusRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchUpdateMemberEc2DeepInspectionStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4334,6 +6116,8 @@ catch (ApiException<BatchUpdateMemberEc2DeepInspectionStatusError> ex)
 **OnSuccess**: <code>[BatchUpdateMemberEc2DeepInspectionStatusResponse](src/AmazonInspector/Models/BatchUpdateMemberEc2DeepInspectionStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchUpdateMemberEc2DeepInspectionStatusError](src/AmazonInspector/Errors/BatchUpdateMemberEc2DeepInspectionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchUpdateMemberEc2DeepInspectionStatusResponse, BatchUpdateMemberEc2DeepInspectionStatusError&gt;&gt; BatchUpdateMemberEc2DeepInspectionStatusAsResult(BatchUpdateMemberEc2DeepInspectionStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4386,6 +6170,30 @@ catch (ApiException<EnableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Enable.EnableInvokeAsResult(new EnableOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4404,6 +6212,8 @@ catch (ApiException<EnableError> ex)
 **OnSuccess**: <code>[EnableResponse](src/AmazonInspector/Models/EnableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[EnableError](src/AmazonInspector/Errors/EnableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableResponse, EnableError&gt;&gt; EnableInvokeAsResult(EnableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4460,6 +6270,34 @@ catch (ApiException<GetEncryptionKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Encryptionkey.GetEncryptionKeyAsResult(new GetEncryptionKeyRequest
+{
+    ScanType = "some example string",
+    ResourceType = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEncryptionKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4478,6 +6316,8 @@ catch (ApiException<GetEncryptionKeyError> ex)
 **OnSuccess**: <code>[GetEncryptionKeyResponse](src/AmazonInspector/Models/GetEncryptionKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetEncryptionKeyError](src/AmazonInspector/Errors/GetEncryptionKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEncryptionKeyResponse, GetEncryptionKeyError&gt;&gt; GetEncryptionKeyAsResult(GetEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4526,6 +6366,30 @@ catch (ApiException<ResetEncryptionKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Encryptionkey.ResetEncryptionKeyAsResult(new ResetEncryptionKeyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4544,6 +6408,8 @@ catch (ApiException<ResetEncryptionKeyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ResetEncryptionKeyError](src/AmazonInspector/Errors/ResetEncryptionKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ResetEncryptionKeyError&gt;&gt; ResetEncryptionKeyAsResult(ResetEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4592,6 +6458,30 @@ catch (ApiException<UpdateEncryptionKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Encryptionkey.UpdateEncryptionKeyAsResult(new UpdateEncryptionKeyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4610,6 +6500,8 @@ catch (ApiException<UpdateEncryptionKeyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateEncryptionKeyError](src/AmazonInspector/Errors/UpdateEncryptionKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateEncryptionKeyError&gt;&gt; UpdateEncryptionKeyAsResult(UpdateEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4662,6 +6554,30 @@ catch (ApiException<CreateFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filters.CreateFilterAsResult(new CreateFilterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4680,6 +6596,8 @@ catch (ApiException<CreateFilterError> ex)
 **OnSuccess**: <code>[CreateFilterResponse](src/AmazonInspector/Models/CreateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateFilterError](src/AmazonInspector/Errors/CreateFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFilterResponse, CreateFilterError&gt;&gt; CreateFilterAsResult(CreateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4728,6 +6646,30 @@ catch (ApiException<DeleteFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filters.DeleteFilterAsResult(new DeleteFilterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4746,6 +6688,8 @@ catch (ApiException<DeleteFilterError> ex)
 **OnSuccess**: <code>[DeleteFilterResponse](src/AmazonInspector/Models/DeleteFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DeleteFilterError](src/AmazonInspector/Errors/DeleteFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteFilterResponse, DeleteFilterError&gt;&gt; DeleteFilterAsResult(DeleteFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4794,6 +6738,30 @@ catch (ApiException<ListFiltersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filters.ListFiltersAsResult(new ListFiltersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFiltersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4812,6 +6780,8 @@ catch (ApiException<ListFiltersError> ex)
 **OnSuccess**: <code>[ListFiltersResponse](src/AmazonInspector/Models/ListFiltersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListFiltersError](src/AmazonInspector/Errors/ListFiltersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFiltersResponse, ListFiltersError&gt;&gt; ListFiltersAsResult(ListFiltersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4860,6 +6830,30 @@ catch (ApiException<UpdateFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filters.UpdateFilterAsResult(new UpdateFilterRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4878,6 +6872,8 @@ catch (ApiException<UpdateFilterError> ex)
 **OnSuccess**: <code>[UpdateFilterResponse](src/AmazonInspector/Models/UpdateFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateFilterError](src/AmazonInspector/Errors/UpdateFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFilterResponse, UpdateFilterError&gt;&gt; UpdateFilterAsResult(UpdateFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4939,6 +6935,39 @@ catch (ApiException<BatchGetFindingDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.BatchGetFindingDetailsAsResult(new BatchGetFindingDetailsRequest
+{
+    Body = new FindingsDetailsBatchGetRequest
+    {
+        FindingArns = [
+            "arn:aws:inspector2:eu-west-1:123456789012:finding/78b88cc9aa1d78b6e14fde90d774dde7",
+            "arn:aws:inspector2:eu-west-1:111111111111:finding/78b88cc9aa1d78b6e14fde90d874dde7",
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetFindingDetailsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4957,6 +6986,8 @@ catch (ApiException<BatchGetFindingDetailsError> ex)
 **OnSuccess**: <code>[BatchGetFindingDetailsResponse](src/AmazonInspector/Models/BatchGetFindingDetailsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchGetFindingDetailsError](src/AmazonInspector/Errors/BatchGetFindingDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetFindingDetailsResponse, BatchGetFindingDetailsError&gt;&gt; BatchGetFindingDetailsAsResult(BatchGetFindingDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5007,6 +7038,29 @@ catch (ApiException<DescribeFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.DescribeFindingsAsResult(new DescribeFindingsOperationRequest
+{
+    XAmzTarget = XAmzTargetInspector2FindingsApi.InspectorServiceDescribeFindings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5025,6 +7079,8 @@ catch (ApiException<DescribeFindingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeFindingsError](src/AmazonInspector/Errors/DescribeFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFindingsError&gt;&gt; DescribeFindingsAsResult(DescribeFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5073,6 +7129,30 @@ catch (ApiException<GetFindingsReportStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.GetFindingsReportStatusAsResult(new GetFindingsReportStatusRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsReportStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5091,6 +7171,8 @@ catch (ApiException<GetFindingsReportStatusError> ex)
 **OnSuccess**: <code>[GetFindingsReportStatusResponse](src/AmazonInspector/Models/GetFindingsReportStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetFindingsReportStatusError](src/AmazonInspector/Errors/GetFindingsReportStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsReportStatusResponse, GetFindingsReportStatusError&gt;&gt; GetFindingsReportStatusAsResult(GetFindingsReportStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5139,6 +7221,30 @@ catch (ApiException<ListFindingAggregationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.ListFindingAggregationsAsResult(new ListFindingAggregationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingAggregationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5157,6 +7263,8 @@ catch (ApiException<ListFindingAggregationsError> ex)
 **OnSuccess**: <code>[ListFindingAggregationsResponse](src/AmazonInspector/Models/ListFindingAggregationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListFindingAggregationsError](src/AmazonInspector/Errors/ListFindingAggregationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingAggregationsResponse, ListFindingAggregationsError&gt;&gt; ListFindingAggregationsAsResult(ListFindingAggregationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5205,6 +7313,30 @@ catch (ApiException<ListFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.ListFindingsAsResult(new ListFindingsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5223,6 +7355,8 @@ catch (ApiException<ListFindingsError> ex)
 **OnSuccess**: <code>[ListFindingsResponse](src/AmazonInspector/Models/ListFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListFindingsError](src/AmazonInspector/Errors/ListFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingsResponse, ListFindingsError&gt;&gt; ListFindingsAsResult(ListFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5273,6 +7407,27 @@ catch (ApiException<ListFindingsInspector2FindingsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Findings.ListFindingsInspector2FindingsApiAsResult(
+    new ListFindingsInspector2FindingsApiRequest { XAmzTarget = XAmzTargetListFindings.InspectorServiceListFindings });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5291,6 +7446,8 @@ catch (ApiException<ListFindingsInspector2FindingsApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListFindingsInspector2FindingsApiError](src/AmazonInspector/Errors/ListFindingsInspector2FindingsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListFindingsInspector2FindingsApiError&gt;&gt; ListFindingsInspector2FindingsApiAsResult(ListFindingsInspector2FindingsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5343,6 +7500,30 @@ catch (ApiException<BatchGetFreeTrialInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FreetrialinfoApi.BatchGetFreeTrialInfoAsResult(new BatchGetFreeTrialInfoRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetFreeTrialInfoResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5361,6 +7542,8 @@ catch (ApiException<BatchGetFreeTrialInfoError> ex)
 **OnSuccess**: <code>[BatchGetFreeTrialInfoResponse](src/AmazonInspector/Models/BatchGetFreeTrialInfoResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchGetFreeTrialInfoError](src/AmazonInspector/Errors/BatchGetFreeTrialInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetFreeTrialInfoResponse, BatchGetFreeTrialInfoError&gt;&gt; BatchGetFreeTrialInfoAsResult(BatchGetFreeTrialInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5413,6 +7596,30 @@ catch (ApiException<AssociateMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.AssociateMemberAsResult(new AssociateMemberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateMemberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5431,6 +7638,8 @@ catch (ApiException<AssociateMemberError> ex)
 **OnSuccess**: <code>[AssociateMemberResponse](src/AmazonInspector/Models/AssociateMemberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[AssociateMemberError](src/AmazonInspector/Errors/AssociateMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateMemberResponse, AssociateMemberError&gt;&gt; AssociateMemberAsResult(AssociateMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5479,6 +7688,30 @@ catch (ApiException<DisassociateMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.DisassociateMemberAsResult(new DisassociateMemberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateMemberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5497,6 +7730,8 @@ catch (ApiException<DisassociateMemberError> ex)
 **OnSuccess**: <code>[DisassociateMemberResponse](src/AmazonInspector/Models/DisassociateMemberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DisassociateMemberError](src/AmazonInspector/Errors/DisassociateMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateMemberResponse, DisassociateMemberError&gt;&gt; DisassociateMemberAsResult(DisassociateMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5545,6 +7780,30 @@ catch (ApiException<GetMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.GetMemberAsResult(new GetMemberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMemberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5563,6 +7822,8 @@ catch (ApiException<GetMemberError> ex)
 **OnSuccess**: <code>[GetMemberResponse](src/AmazonInspector/Models/GetMemberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetMemberError](src/AmazonInspector/Errors/GetMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMemberResponse, GetMemberError&gt;&gt; GetMemberAsResult(GetMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5611,6 +7872,30 @@ catch (ApiException<ListMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Members.ListMembersAsResult(new ListMembersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5629,6 +7914,8 @@ catch (ApiException<ListMembersError> ex)
 **OnSuccess**: <code>[ListMembersResponse](src/AmazonInspector/Models/ListMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListMembersError](src/AmazonInspector/Errors/ListMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMembersResponse, ListMembersError&gt;&gt; ListMembersAsResult(ListMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5681,6 +7968,30 @@ catch (ApiException<GetOnDemandScanStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ondemand.GetOnDemandScanStatusAsResult(new GetOnDemandScanStatusRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetOnDemandScanStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5699,6 +8010,8 @@ catch (ApiException<GetOnDemandScanStatusError> ex)
 **OnSuccess**: <code>[GetOnDemandScanStatusResponse](src/AmazonInspector/Models/GetOnDemandScanStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetOnDemandScanStatusError](src/AmazonInspector/Errors/GetOnDemandScanStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetOnDemandScanStatusResponse, GetOnDemandScanStatusError&gt;&gt; GetOnDemandScanStatusAsResult(GetOnDemandScanStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5747,6 +8060,30 @@ catch (ApiException<ListOnDemandScansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ondemand.ListOnDemandScansAsResult(new ListOnDemandScansRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOnDemandScansResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5765,6 +8102,8 @@ catch (ApiException<ListOnDemandScansError> ex)
 **OnSuccess**: <code>[ListOnDemandScansResponse](src/AmazonInspector/Models/ListOnDemandScansResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListOnDemandScansError](src/AmazonInspector/Errors/ListOnDemandScansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOnDemandScansResponse, ListOnDemandScansError&gt;&gt; ListOnDemandScansAsResult(ListOnDemandScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5813,6 +8152,30 @@ catch (ApiException<StartOnDemandScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Ondemand.StartOnDemandScanAsResult(new StartOnDemandScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartOnDemandScanResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5831,6 +8194,8 @@ catch (ApiException<StartOnDemandScanError> ex)
 **OnSuccess**: <code>[StartOnDemandScanResponse](src/AmazonInspector/Models/StartOnDemandScanResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[StartOnDemandScanError](src/AmazonInspector/Errors/StartOnDemandScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartOnDemandScanResponse, StartOnDemandScanError&gt;&gt; StartOnDemandScanAsResult(StartOnDemandScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5885,6 +8250,29 @@ catch (ApiException<AddAttributesToFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddAttributesToFindingsAsResult(new AddAttributesToFindingsOperationRequest
+{
+    XAmzTarget = XAmzTargetAddAttributesToFindings.InspectorServiceAddAttributesToFindings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5903,6 +8291,8 @@ catch (ApiException<AddAttributesToFindingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[AddAttributesToFindingsError](src/AmazonInspector/Errors/AddAttributesToFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddAttributesToFindingsError&gt;&gt; AddAttributesToFindingsAsResult(AddAttributesToFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5953,6 +8343,29 @@ catch (ApiException<CreateExclusionsPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateExclusionsPreviewAsResult(new CreateExclusionsPreviewOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateExclusionsPreview.InspectorServiceCreateExclusionsPreview,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5971,6 +8384,8 @@ catch (ApiException<CreateExclusionsPreviewError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateExclusionsPreviewError](src/AmazonInspector/Errors/CreateExclusionsPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateExclusionsPreviewError&gt;&gt; CreateExclusionsPreviewAsResult(CreateExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6021,6 +8436,29 @@ catch (ApiException<CreateResourceGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateResourceGroupAsResult(new CreateResourceGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateResourceGroup.InspectorServiceCreateResourceGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6039,6 +8477,8 @@ catch (ApiException<CreateResourceGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateResourceGroupError](src/AmazonInspector/Errors/CreateResourceGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateResourceGroupError&gt;&gt; CreateResourceGroupAsResult(CreateResourceGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6089,6 +8529,29 @@ catch (ApiException<DescribeCrossAccountAccessRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCrossAccountAccessRoleAsResult(new DescribeCrossAccountAccessRoleRequest
+{
+    XAmzTarget = XAmzTargetDescribeCrossAccountAccessRole.InspectorServiceDescribeCrossAccountAccessRole,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6107,6 +8570,8 @@ catch (ApiException<DescribeCrossAccountAccessRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeCrossAccountAccessRoleError](src/AmazonInspector/Errors/DescribeCrossAccountAccessRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCrossAccountAccessRoleError&gt;&gt; DescribeCrossAccountAccessRoleAsResult(DescribeCrossAccountAccessRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6157,6 +8622,29 @@ catch (ApiException<DescribeExclusionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeExclusionsAsResult(new DescribeExclusionsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeExclusions.InspectorServiceDescribeExclusions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6175,6 +8663,8 @@ catch (ApiException<DescribeExclusionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeExclusionsError](src/AmazonInspector/Errors/DescribeExclusionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeExclusionsError&gt;&gt; DescribeExclusionsAsResult(DescribeExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6225,6 +8715,29 @@ catch (ApiException<DescribeResourceGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeResourceGroupsAsResult(new DescribeResourceGroupsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeResourceGroups.InspectorServiceDescribeResourceGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6243,6 +8756,8 @@ catch (ApiException<DescribeResourceGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeResourceGroupsError](src/AmazonInspector/Errors/DescribeResourceGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeResourceGroupsError&gt;&gt; DescribeResourceGroupsAsResult(DescribeResourceGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6293,6 +8808,29 @@ catch (ApiException<DescribeRulesPackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeRulesPackagesAsResult(new DescribeRulesPackagesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeRulesPackages.InspectorServiceDescribeRulesPackages,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6311,6 +8849,8 @@ catch (ApiException<DescribeRulesPackagesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeRulesPackagesError](src/AmazonInspector/Errors/DescribeRulesPackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeRulesPackagesError&gt;&gt; DescribeRulesPackagesAsResult(DescribeRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6361,6 +8901,29 @@ catch (ApiException<GetAssessmentReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAssessmentReportAsResult(new GetAssessmentReportOperationRequest
+{
+    XAmzTarget = XAmzTargetGetAssessmentReport.InspectorServiceGetAssessmentReport,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6379,6 +8942,8 @@ catch (ApiException<GetAssessmentReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetAssessmentReportError](src/AmazonInspector/Errors/GetAssessmentReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAssessmentReportError&gt;&gt; GetAssessmentReportAsResult(GetAssessmentReportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6427,6 +8992,30 @@ catch (ApiException<GetClustersForImageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetClustersForImageAsResult(new GetClustersForImageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetClustersForImageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6445,6 +9034,8 @@ catch (ApiException<GetClustersForImageError> ex)
 **OnSuccess**: <code>[GetClustersForImageResponse](src/AmazonInspector/Models/GetClustersForImageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetClustersForImageError](src/AmazonInspector/Errors/GetClustersForImageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetClustersForImageResponse, GetClustersForImageError&gt;&gt; GetClustersForImageAsResult(GetClustersForImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6495,6 +9086,29 @@ catch (ApiException<GetExclusionsPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetExclusionsPreviewAsResult(new GetExclusionsPreviewOperationRequest
+{
+    XAmzTarget = XAmzTargetGetExclusionsPreview.InspectorServiceGetExclusionsPreview,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6513,6 +9127,8 @@ catch (ApiException<GetExclusionsPreviewError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetExclusionsPreviewError](src/AmazonInspector/Errors/GetExclusionsPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetExclusionsPreviewError&gt;&gt; GetExclusionsPreviewAsResult(GetExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6563,6 +9179,29 @@ catch (ApiException<GetTelemetryMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTelemetryMetadataAsResult(new GetTelemetryMetadataOperationRequest
+{
+    XAmzTarget = XAmzTargetGetTelemetryMetadata.InspectorServiceGetTelemetryMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6581,6 +9220,8 @@ catch (ApiException<GetTelemetryMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetTelemetryMetadataError](src/AmazonInspector/Errors/GetTelemetryMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetTelemetryMetadataError&gt;&gt; GetTelemetryMetadataAsResult(GetTelemetryMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6631,6 +9272,29 @@ catch (ApiException<ListAssessmentRunAgentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAssessmentRunAgentsAsResult(new ListAssessmentRunAgentsOperationRequest
+{
+    XAmzTarget = XAmzTargetListAssessmentRunAgents.InspectorServiceListAssessmentRunAgents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6649,6 +9313,8 @@ catch (ApiException<ListAssessmentRunAgentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentRunAgentsError](src/AmazonInspector/Errors/ListAssessmentRunAgentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAssessmentRunAgentsError&gt;&gt; ListAssessmentRunAgentsAsResult(ListAssessmentRunAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6706,6 +9372,39 @@ catch (ApiException<ListConnectorScanConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListConnectorScanConfigurationsAsResult(new ListConnectorScanConfigurationsRequest
+{
+    Body = new ConnectorscanconfigurationsListRequest
+    {
+        AwsConfigConnectorArns = [
+            "arn:aws:config:us-east-1:123456789012:connector/azure/a7bc5463-04ce-4b52-901e-f26f7292a4a7/2fbed4bd-5b95-4947-a751-8defc76ecdae",
+        ],
+        MaxResults = 10,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorScanConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6724,6 +9423,8 @@ catch (ApiException<ListConnectorScanConfigurationsError> ex)
 **OnSuccess**: <code>[ListConnectorScanConfigurationsResponse](src/AmazonInspector/Models/ListConnectorScanConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListConnectorScanConfigurationsError](src/AmazonInspector/Errors/ListConnectorScanConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorScanConfigurationsResponse, ListConnectorScanConfigurationsError&gt;&gt; ListConnectorScanConfigurationsAsResult(ListConnectorScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6774,6 +9475,29 @@ catch (ApiException<ListEventSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEventSubscriptionsAsResult(new ListEventSubscriptionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListEventSubscriptions.InspectorServiceListEventSubscriptions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6792,6 +9516,8 @@ catch (ApiException<ListEventSubscriptionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListEventSubscriptionsError](src/AmazonInspector/Errors/ListEventSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListEventSubscriptionsError&gt;&gt; ListEventSubscriptionsAsResult(ListEventSubscriptionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6842,6 +9568,29 @@ catch (ApiException<ListExclusionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListExclusionsAsResult(new ListExclusionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListExclusions.InspectorServiceListExclusions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6860,6 +9609,8 @@ catch (ApiException<ListExclusionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListExclusionsError](src/AmazonInspector/Errors/ListExclusionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListExclusionsError&gt;&gt; ListExclusionsAsResult(ListExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6910,6 +9661,29 @@ catch (ApiException<ListRulesPackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRulesPackagesAsResult(new ListRulesPackagesOperationRequest
+{
+    XAmzTarget = XAmzTargetListRulesPackages.InspectorServiceListRulesPackages,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6928,6 +9702,8 @@ catch (ApiException<ListRulesPackagesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListRulesPackagesError](src/AmazonInspector/Errors/ListRulesPackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRulesPackagesError&gt;&gt; ListRulesPackagesAsResult(ListRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6978,6 +9754,29 @@ catch (ApiException<PreviewAgentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PreviewAgentsAsResult(new PreviewAgentsOperationRequest
+{
+    XAmzTarget = XAmzTargetInspector2OperationsApi.InspectorServicePreviewAgents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6996,6 +9795,8 @@ catch (ApiException<PreviewAgentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[PreviewAgentsError](src/AmazonInspector/Errors/PreviewAgentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PreviewAgentsError&gt;&gt; PreviewAgentsAsResult(PreviewAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7046,6 +9847,30 @@ catch (ApiException<RegisterCrossAccountAccessRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RegisterCrossAccountAccessRoleAsResult(
+    new RegisterCrossAccountAccessRoleOperationRequest
+    {
+        XAmzTarget = XAmzTargetRegisterCrossAccountAccessRole.InspectorServiceRegisterCrossAccountAccessRole,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7064,6 +9889,8 @@ catch (ApiException<RegisterCrossAccountAccessRoleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[RegisterCrossAccountAccessRoleError](src/AmazonInspector/Errors/RegisterCrossAccountAccessRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterCrossAccountAccessRoleError&gt;&gt; RegisterCrossAccountAccessRoleAsResult(RegisterCrossAccountAccessRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7114,6 +9941,30 @@ catch (ApiException<RemoveAttributesFromFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveAttributesFromFindingsAsResult(
+    new RemoveAttributesFromFindingsOperationRequest
+    {
+        XAmzTarget = XAmzTargetRemoveAttributesFromFindings.InspectorServiceRemoveAttributesFromFindings,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7132,6 +9983,8 @@ catch (ApiException<RemoveAttributesFromFindingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[RemoveAttributesFromFindingsError](src/AmazonInspector/Errors/RemoveAttributesFromFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveAttributesFromFindingsError&gt;&gt; RemoveAttributesFromFindingsAsResult(RemoveAttributesFromFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7187,6 +10040,37 @@ catch (ApiException<ScanSbomError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ScanSbomAsResult(new ScanSbomOperationRequest
+{
+    Body = new ScanSbomRequest
+    {
+        Sbom = new Dictionary<string, JsonElement>(),
+        OutputFormat = OutputFormat.CycloneDx15,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScanSbomResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInspectorScanValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InspectorScanValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7205,6 +10089,8 @@ catch (ApiException<ScanSbomError> ex)
 **OnSuccess**: <code>[ScanSbomResponse](src/AmazonInspector/Models/ScanSbomResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ScanSbomError](src/AmazonInspector/Errors/ScanSbomError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScanSbomResponse, ScanSbomError&gt;&gt; ScanSbomAsResult(ScanSbomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7255,6 +10141,29 @@ catch (ApiException<SubscribeToEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SubscribeToEventAsResult(new SubscribeToEventOperationRequest
+{
+    XAmzTarget = XAmzTargetSubscribeToEvent.InspectorServiceSubscribeToEvent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7273,6 +10182,8 @@ catch (ApiException<SubscribeToEventError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[SubscribeToEventError](src/AmazonInspector/Errors/SubscribeToEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SubscribeToEventError&gt;&gt; SubscribeToEventAsResult(SubscribeToEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7323,6 +10234,29 @@ catch (ApiException<UnsubscribeFromEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UnsubscribeFromEventAsResult(new UnsubscribeFromEventOperationRequest
+{
+    XAmzTarget = XAmzTargetUnsubscribeFromEvent.InspectorServiceUnsubscribeFromEvent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7341,6 +10275,8 @@ catch (ApiException<UnsubscribeFromEventError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UnsubscribeFromEventError](src/AmazonInspector/Errors/UnsubscribeFromEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UnsubscribeFromEventError&gt;&gt; UnsubscribeFromEventAsResult(UnsubscribeFromEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7403,6 +10339,45 @@ catch (ApiException<UpdateConnectorScanConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateConnectorScanConfigurationAsResult(
+    new UpdateConnectorScanConfigurationRequest
+    {
+        Body = new ConnectorscanconfigurationUpdateRequest
+        {
+            AwsConfigConnectorArn = "arn:aws:config:us-east-1:123456789012:connector/azure/a7bc5463-04ce-4b52-901e-f26f7292a4a7/2fbed4bd-5b95-4947-a751-8defc76ecdae",
+            ScanConfiguration = new ConnectorScanConfiguration
+            {
+                ContainerImageScanning = new ConnectorContainerImageScanConfiguration
+                {
+                    PushDuration = "DAYS_30",
+                    PullDuration = "DAYS_14",
+                },
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7421,6 +10396,8 @@ catch (ApiException<UpdateConnectorScanConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorScanConfigurationError](src/AmazonInspector/Errors/UpdateConnectorScanConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateConnectorScanConfigurationError&gt;&gt; UpdateConnectorScanConfigurationAsResult(UpdateConnectorScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7473,6 +10450,30 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OrganizationConfiguration.DescribeOrganizationConfigurationAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOrganizationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -7481,6 +10482,8 @@ catch (ApiException<DescribeOrganizationConfigurationError> ex)
 **OnSuccess**: <code>[DescribeOrganizationConfigurationResponse](src/AmazonInspector/Models/DescribeOrganizationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[DescribeOrganizationConfigurationError](src/AmazonInspector/Errors/DescribeOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOrganizationConfigurationResponse, DescribeOrganizationConfigurationError&gt;&gt; DescribeOrganizationConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7530,6 +10533,31 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OrganizationConfiguration.UpdateOrganizationConfigurationAsResult(
+    new UpdateOrganizationConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateOrganizationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7548,6 +10576,8 @@ catch (ApiException<UpdateOrganizationConfigurationError> ex)
 **OnSuccess**: <code>[UpdateOrganizationConfigurationResponse](src/AmazonInspector/Models/UpdateOrganizationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UpdateOrganizationConfigurationError](src/AmazonInspector/Errors/UpdateOrganizationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateOrganizationConfigurationResponse, UpdateOrganizationConfigurationError&gt;&gt; UpdateOrganizationConfigurationAsResult(UpdateOrganizationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7600,6 +10630,30 @@ catch (ApiException<CancelFindingsReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reporting.CancelFindingsReportAsResult(new CancelFindingsReportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelFindingsReportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7618,6 +10672,8 @@ catch (ApiException<CancelFindingsReportError> ex)
 **OnSuccess**: <code>[CancelFindingsReportResponse](src/AmazonInspector/Models/CancelFindingsReportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CancelFindingsReportError](src/AmazonInspector/Errors/CancelFindingsReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelFindingsReportResponse, CancelFindingsReportError&gt;&gt; CancelFindingsReportAsResult(CancelFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7666,6 +10722,30 @@ catch (ApiException<CreateFindingsReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reporting.CreateFindingsReportAsResult(new CreateFindingsReportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFindingsReportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7684,6 +10764,8 @@ catch (ApiException<CreateFindingsReportError> ex)
 **OnSuccess**: <code>[CreateFindingsReportResponse](src/AmazonInspector/Models/CreateFindingsReportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateFindingsReportError](src/AmazonInspector/Errors/CreateFindingsReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFindingsReportResponse, CreateFindingsReportError&gt;&gt; CreateFindingsReportAsResult(CreateFindingsReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7732,6 +10814,30 @@ catch (ApiException<GetFindingsReportStatus2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reporting.GetFindingsReportStatus2AsResult(new GetFindingsReportStatus2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsReportStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7750,6 +10856,8 @@ catch (ApiException<GetFindingsReportStatus2Error> ex)
 **OnSuccess**: <code>[GetFindingsReportStatusResponse](src/AmazonInspector/Models/GetFindingsReportStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetFindingsReportStatus2Error](src/AmazonInspector/Errors/GetFindingsReportStatus2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsReportStatusResponse, GetFindingsReportStatus2Error&gt;&gt; GetFindingsReportStatus2AsResult(GetFindingsReportStatus2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7802,6 +10910,30 @@ catch (ApiException<CancelSbomExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sbomexport.CancelSbomExportAsResult(new CancelSbomExportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelSbomExportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7820,6 +10952,8 @@ catch (ApiException<CancelSbomExportError> ex)
 **OnSuccess**: <code>[CancelSbomExportResponse](src/AmazonInspector/Models/CancelSbomExportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CancelSbomExportError](src/AmazonInspector/Errors/CancelSbomExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelSbomExportResponse, CancelSbomExportError&gt;&gt; CancelSbomExportAsResult(CancelSbomExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7868,6 +11002,30 @@ catch (ApiException<CreateSbomExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sbomexport.CreateSbomExportAsResult(new CreateSbomExportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSbomExportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7886,6 +11044,8 @@ catch (ApiException<CreateSbomExportError> ex)
 **OnSuccess**: <code>[CreateSbomExportResponse](src/AmazonInspector/Models/CreateSbomExportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[CreateSbomExportError](src/AmazonInspector/Errors/CreateSbomExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSbomExportResponse, CreateSbomExportError&gt;&gt; CreateSbomExportAsResult(CreateSbomExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7934,6 +11094,30 @@ catch (ApiException<GetSbomExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sbomexport.GetSbomExportAsResult(new GetSbomExportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSbomExportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7952,6 +11136,8 @@ catch (ApiException<GetSbomExportError> ex)
 **OnSuccess**: <code>[GetSbomExportResponse](src/AmazonInspector/Models/GetSbomExportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[GetSbomExportError](src/AmazonInspector/Errors/GetSbomExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSbomExportResponse, GetSbomExportError&gt;&gt; GetSbomExportAsResult(GetSbomExportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8004,6 +11190,30 @@ catch (ApiException<Disable2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scanning.Disable2AsResult(new Disable2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8022,6 +11232,8 @@ catch (ApiException<Disable2Error> ex)
 **OnSuccess**: <code>[DisableResponse](src/AmazonInspector/Models/DisableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[Disable2Error](src/AmazonInspector/Errors/Disable2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisableResponse, Disable2Error&gt;&gt; Disable2AsResult(Disable2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8070,6 +11282,30 @@ catch (ApiException<Enable2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scanning.Enable2AsResult(new Enable2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8088,6 +11324,8 @@ catch (ApiException<Enable2Error> ex)
 **OnSuccess**: <code>[EnableResponse](src/AmazonInspector/Models/EnableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[Enable2Error](src/AmazonInspector/Errors/Enable2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableResponse, Enable2Error&gt;&gt; Enable2AsResult(Enable2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8140,6 +11378,30 @@ catch (ApiException<BatchGetAccountStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StatusApi.BatchGetAccountStatusAsResult(new BatchGetAccountStatusRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetAccountStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8158,6 +11420,8 @@ catch (ApiException<BatchGetAccountStatusError> ex)
 **OnSuccess**: <code>[BatchGetAccountStatusResponse](src/AmazonInspector/Models/BatchGetAccountStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[BatchGetAccountStatusError](src/AmazonInspector/Errors/BatchGetAccountStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetAccountStatusResponse, BatchGetAccountStatusError&gt;&gt; BatchGetAccountStatusAsResult(BatchGetAccountStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8213,6 +11477,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8231,6 +11522,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonInspector/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonInspector/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8281,6 +11574,30 @@ catch (ApiException<ListTagsForResourceInspector2TagsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceInspector2TagsApiAsResult(
+    new ListTagsForResourceInspector2TagsApiRequest
+    {
+        XAmzTarget = XAmzTargetInspector2TagsApi.InspectorServiceListTagsForResource,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8299,6 +11616,8 @@ catch (ApiException<ListTagsForResourceInspector2TagsApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceInspector2TagsApiError](src/AmazonInspector/Errors/ListTagsForResourceInspector2TagsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceInspector2TagsApiError&gt;&gt; ListTagsForResourceInspector2TagsApiAsResult(ListTagsForResourceInspector2TagsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8349,6 +11668,29 @@ catch (ApiException<SetTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.SetTagsForResourceAsResult(new SetTagsForResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetSetTagsForResource.InspectorServiceSetTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8367,6 +11709,8 @@ catch (ApiException<SetTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[SetTagsForResourceError](src/AmazonInspector/Errors/SetTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetTagsForResourceError&gt;&gt; SetTagsForResourceAsResult(SetTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8415,6 +11759,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8433,6 +11801,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonInspector/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8485,6 +11855,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8503,6 +11901,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonInspector/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8555,6 +11955,30 @@ catch (ApiException<ListUsageTotalsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UsageApi.ListUsageTotalsAsResult(new ListUsageTotalsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUsageTotalsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8573,6 +11997,8 @@ catch (ApiException<ListUsageTotalsError> ex)
 **OnSuccess**: <code>[ListUsageTotalsResponse](src/AmazonInspector/Models/ListUsageTotalsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[ListUsageTotalsError](src/AmazonInspector/Errors/ListUsageTotalsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUsageTotalsResponse, ListUsageTotalsError&gt;&gt; ListUsageTotalsAsResult(ListUsageTotalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8625,6 +12051,30 @@ catch (ApiException<SearchVulnerabilitiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Vulnerabilities.SearchVulnerabilitiesAsResult(new SearchVulnerabilitiesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchVulnerabilitiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8643,6 +12093,8 @@ catch (ApiException<SearchVulnerabilitiesError> ex)
 **OnSuccess**: <code>[SearchVulnerabilitiesResponse](src/AmazonInspector/Models/SearchVulnerabilitiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInspector/Core/Exceptions/ApiException.cs)&lt;[SearchVulnerabilitiesError](src/AmazonInspector/Errors/SearchVulnerabilitiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchVulnerabilitiesResponse, SearchVulnerabilitiesError&gt;&gt; SearchVulnerabilitiesAsResult(SearchVulnerabilitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

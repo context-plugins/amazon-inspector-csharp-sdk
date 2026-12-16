@@ -28,8 +28,9 @@ public record ConnectorCreateRequest
     /// <summary>
     /// The cloud provider for the connector.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("provider")]
-    public string Provider { get; } = "AZURE";
+    public string Provider { get; private init; } = "AZURE";
 
     /// <summary>
     /// A description of the connector.

@@ -54,6 +54,32 @@ public sealed class Ec2Deepinspectionstatus
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Member Ec2Deep Inspection Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetMemberEc2DeepInspectionStatusResponse"/> of <see cref="BatchGetMemberEc2DeepInspectionStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.
+    /// </remarks>
+    public Task<ApiResult<BatchGetMemberEc2DeepInspectionStatusResponse, BatchGetMemberEc2DeepInspectionStatusError>> BatchGetMemberEc2DeepInspectionStatusAsResult(BatchGetMemberEc2DeepInspectionStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ec2deepinspectionstatus/member/batch/get"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetMemberEc2DeepInspectionStatusResponse>(),
+            BatchGetMemberEc2DeepInspectionStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Batch Update Member Ec2Deep Inspection Status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Ec2Deepinspectionstatus
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/ec2deepinspectionstatus/member/batch/update"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchUpdateMemberEc2DeepInspectionStatusResponse>(),
+            BatchUpdateMemberEc2DeepInspectionStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Batch Update Member Ec2Deep Inspection Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchUpdateMemberEc2DeepInspectionStatusResponse"/> of <see cref="BatchUpdateMemberEc2DeepInspectionStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.
+    /// </remarks>
+    public Task<ApiResult<BatchUpdateMemberEc2DeepInspectionStatusResponse, BatchUpdateMemberEc2DeepInspectionStatusError>> BatchUpdateMemberEc2DeepInspectionStatusAsResult(BatchUpdateMemberEc2DeepInspectionStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/ec2deepinspectionstatus/member/batch/update"),
             [],
             [],

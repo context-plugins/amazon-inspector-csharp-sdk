@@ -52,4 +52,30 @@ public sealed class Accountpermissions
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Account Permissions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListAccountPermissionsResponse"/> of <see cref="ListAccountPermissionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the permissions an account has to configure Amazon Inspector. If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions.
+    /// </remarks>
+    public Task<ApiResult<ListAccountPermissionsResponse, ListAccountPermissionsError>> ListAccountPermissionsAsResult(ListAccountPermissionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/accountpermissions/list"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListAccountPermissionsResponse>(),
+            ListAccountPermissionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

@@ -13,6 +13,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `AddAttributesToFindings(AddAttributesToFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddAttributesToFindingsError>> AddAttributesToFindingsAsResult(AddAttributesToFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddAttributesToFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `CreateExclusionsPreview(CreateExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateExclusionsPreviewError>> CreateExclusionsPreviewAsResult(CreateExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateExclusionsPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `CreateResourceGroup(CreateResourceGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateResourceGroupError>> CreateResourceGroupAsResult(CreateResourceGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateResourceGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `DescribeCrossAccountAccessRole(DescribeCrossAccountAccessRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCrossAccountAccessRoleError>> DescribeCrossAccountAccessRoleAsResult(DescribeCrossAccountAccessRoleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCrossAccountAccessRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `DescribeExclusions(DescribeExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeExclusionsError>> DescribeExclusionsAsResult(DescribeExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeExclusionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `DescribeResourceGroups(DescribeResourceGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeResourceGroupsError>> DescribeResourceGroupsAsResult(DescribeResourceGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeResourceGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -109,6 +115,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `DescribeRulesPackages(DescribeRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeRulesPackagesError>> DescribeRulesPackagesAsResult(DescribeRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRulesPackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +132,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `GetAssessmentReport(GetAssessmentReportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetAssessmentReportError>> GetAssessmentReportAsResult(GetAssessmentReportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssessmentReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -139,6 +147,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetClustersForImage(GetClustersForImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetClustersForImageResponse`
+- **Result**: `Task<ApiResult<GetClustersForImageResponse, GetClustersForImageError>> GetClustersForImageAsResult(GetClustersForImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetClustersForImageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +169,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `GetExclusionsPreview(GetExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetExclusionsPreviewError>> GetExclusionsPreviewAsResult(GetExclusionsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetExclusionsPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -176,6 +186,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `GetTelemetryMetadata(GetTelemetryMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetTelemetryMetadataError>> GetTelemetryMetadataAsResult(GetTelemetryMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTelemetryMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +203,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `ListAssessmentRunAgents(ListAssessmentRunAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAssessmentRunAgentsError>> ListAssessmentRunAgentsAsResult(ListAssessmentRunAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssessmentRunAgentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -206,6 +218,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListConnectorScanConfigurations(ListConnectorScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListConnectorScanConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListConnectorScanConfigurationsResponse, ListConnectorScanConfigurationsError>> ListConnectorScanConfigurationsAsResult(ListConnectorScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectorScanConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -227,6 +240,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `ListEventSubscriptions(ListEventSubscriptionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListEventSubscriptionsError>> ListEventSubscriptionsAsResult(ListEventSubscriptionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEventSubscriptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -243,6 +257,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `ListExclusions(ListExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListExclusionsError>> ListExclusionsAsResult(ListExclusionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListExclusionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -259,6 +274,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `ListRulesPackages(ListRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListRulesPackagesError>> ListRulesPackagesAsResult(ListRulesPackagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRulesPackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -275,6 +291,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `PreviewAgents(PreviewAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PreviewAgentsError>> PreviewAgentsAsResult(PreviewAgentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PreviewAgentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -291,6 +308,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `RegisterCrossAccountAccessRole(RegisterCrossAccountAccessRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RegisterCrossAccountAccessRoleError>> RegisterCrossAccountAccessRoleAsResult(RegisterCrossAccountAccessRoleOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterCrossAccountAccessRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -307,6 +325,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `RemoveAttributesFromFindings(RemoveAttributesFromFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveAttributesFromFindingsError>> RemoveAttributesFromFindingsAsResult(RemoveAttributesFromFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveAttributesFromFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -322,6 +341,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `ScanSbom(ScanSbomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ScanSbomResponse`
+- **Result**: `Task<ApiResult<ScanSbomResponse, ScanSbomError>> ScanSbomAsResult(ScanSbomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ScanSbomError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInspectorScanValidationException([NotNullWhen(true)] out InspectorScanValidationException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInspectorScanInternalServerException([NotNullWhen(true)] out InspectorScanInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -343,6 +363,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `SubscribeToEvent(SubscribeToEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SubscribeToEventError>> SubscribeToEventAsResult(SubscribeToEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubscribeToEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -359,6 +380,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Signature**: `UnsubscribeFromEvent(UnsubscribeFromEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UnsubscribeFromEventError>> UnsubscribeFromEventAsResult(UnsubscribeFromEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnsubscribeFromEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -373,6 +395,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInspector/Api/Operations.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateConnectorScanConfiguration(UpdateConnectorScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateConnectorScanConfigurationError>> UpdateConnectorScanConfigurationAsResult(UpdateConnectorScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectorScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

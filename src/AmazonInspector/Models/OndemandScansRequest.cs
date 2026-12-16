@@ -19,8 +19,9 @@ public record OndemandScansRequest
     /// <summary>
     /// The type of the resource whose on-demand scans are being listed.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("resourceType")]
-    public string ResourceType { get; } = "AMI";
+    public string ResourceType { get; private init; } = "AMI";
 
     /// <summary>
     /// The maximum number of results to return in a single page of the response.

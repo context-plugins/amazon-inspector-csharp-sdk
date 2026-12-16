@@ -36,8 +36,9 @@ public record Connector
     /// <summary>
     /// The cloud provider for the connector.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("provider")]
-    public string Provider { get; } = "AZURE";
+    public string Provider { get; private init; } = "AZURE";
 
     /// <summary>
     /// The enablement status of the connector, which indicates whether the connector is active and scanning resources.

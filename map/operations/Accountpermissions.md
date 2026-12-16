@@ -11,6 +11,7 @@ Accessor: `client.Accountpermissions` · Source: `src/AmazonInspector/Api/Accoun
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListAccountPermissions(ListAccountPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListAccountPermissionsResponse`
+- **Result**: `Task<ApiResult<ListAccountPermissionsResponse, ListAccountPermissionsError>> ListAccountPermissionsAsResult(ListAccountPermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccountPermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -10,8 +10,9 @@ public record CisSecurityLevelFilter
     /// <summary>
     /// The CIS security filter comparison value.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The CIS security filter value.

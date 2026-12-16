@@ -9,8 +9,9 @@ public record TagFilter
     /// <summary>
     /// The tag filter comparison value.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The tag filter key.

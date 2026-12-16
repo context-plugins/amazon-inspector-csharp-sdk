@@ -11,6 +11,7 @@ Accessor: `client.Ondemand` · Source: `src/AmazonInspector/Api/Ondemand.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetOnDemandScanStatus(GetOnDemandScanStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetOnDemandScanStatusResponse`
+- **Result**: `Task<ApiResult<GetOnDemandScanStatusResponse, GetOnDemandScanStatusError>> GetOnDemandScanStatusAsResult(GetOnDemandScanStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOnDemandScanStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Ondemand` · Source: `src/AmazonInspector/Api/Ondemand.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListOnDemandScans(ListOnDemandScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListOnDemandScansResponse`
+- **Result**: `Task<ApiResult<ListOnDemandScansResponse, ListOnDemandScansError>> ListOnDemandScansAsResult(ListOnDemandScansRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOnDemandScansError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Ondemand` · Source: `src/AmazonInspector/Api/Ondemand.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartOnDemandScan(StartOnDemandScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartOnDemandScanResponse`
+- **Result**: `Task<ApiResult<StartOnDemandScanResponse, StartOnDemandScanError>> StartOnDemandScanAsResult(StartOnDemandScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartOnDemandScanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

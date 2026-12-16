@@ -11,6 +11,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchAssociateCodeSecurityScanConfiguration(BatchAssociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchAssociateCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<BatchAssociateCodeSecurityScanConfigurationResponse, BatchAssociateCodeSecurityScanConfigurationError>> BatchAssociateCodeSecurityScanConfigurationAsResult(BatchAssociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchDisassociateCodeSecurityScanConfiguration(BatchDisassociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchDisassociateCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateCodeSecurityScanConfigurationResponse, BatchDisassociateCodeSecurityScanConfigurationError>> BatchDisassociateCodeSecurityScanConfigurationAsResult(BatchDisassociateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCodeSecurityIntegration(CreateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCodeSecurityIntegrationResponse`
+- **Result**: `Task<ApiResult<CreateCodeSecurityIntegrationResponse, CreateCodeSecurityIntegrationError>> CreateCodeSecurityIntegrationAsResult(CreateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCodeSecurityIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCodeSecurityScanConfiguration(CreateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateCodeSecurityScanConfigurationResponse, CreateCodeSecurityScanConfigurationError>> CreateCodeSecurityScanConfigurationAsResult(CreateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +99,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteCodeSecurityIntegration(DeleteCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteCodeSecurityIntegrationResponse`
+- **Result**: `Task<ApiResult<DeleteCodeSecurityIntegrationResponse, DeleteCodeSecurityIntegrationError>> DeleteCodeSecurityIntegrationAsResult(DeleteCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCodeSecurityIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +120,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteCodeSecurityScanConfiguration(DeleteCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<DeleteCodeSecurityScanConfigurationResponse, DeleteCodeSecurityScanConfigurationError>> DeleteCodeSecurityScanConfigurationAsResult(DeleteCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -135,6 +141,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCodeSecurityIntegration(GetCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCodeSecurityIntegrationResponse`
+- **Result**: `Task<ApiResult<GetCodeSecurityIntegrationResponse, GetCodeSecurityIntegrationError>> GetCodeSecurityIntegrationAsResult(GetCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCodeSecurityIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -155,6 +162,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCodeSecurityScan(GetCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCodeSecurityScanResponse`
+- **Result**: `Task<ApiResult<GetCodeSecurityScanResponse, GetCodeSecurityScanError>> GetCodeSecurityScanAsResult(GetCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCodeSecurityScanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -176,6 +184,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCodeSecurityScanConfiguration(GetCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<GetCodeSecurityScanConfigurationResponse, GetCodeSecurityScanConfigurationError>> GetCodeSecurityScanConfigurationAsResult(GetCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -197,6 +206,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Signature**: `ListCodeSecurityIntegrations(ListCodeSecurityIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListCodeSecurityIntegrationsResponse`
+- **Result**: `Task<ApiResult<ListCodeSecurityIntegrationsResponse, ListCodeSecurityIntegrationsError>> ListCodeSecurityIntegrationsAsResult(ListCodeSecurityIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCodeSecurityIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -216,6 +226,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Signature**: `ListCodeSecurityScanConfigurationAssociations(ListCodeSecurityScanConfigurationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListCodeSecurityScanConfigurationAssociationsResponse`
+- **Result**: `Task<ApiResult<ListCodeSecurityScanConfigurationAssociationsResponse, ListCodeSecurityScanConfigurationAssociationsError>> ListCodeSecurityScanConfigurationAssociationsAsResult(ListCodeSecurityScanConfigurationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCodeSecurityScanConfigurationAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +248,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Signature**: `ListCodeSecurityScanConfigurations(ListCodeSecurityScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListCodeSecurityScanConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListCodeSecurityScanConfigurationsResponse, ListCodeSecurityScanConfigurationsError>> ListCodeSecurityScanConfigurationsAsResult(ListCodeSecurityScanConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCodeSecurityScanConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -256,6 +268,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartCodeSecurityScan(StartCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartCodeSecurityScanResponse`
+- **Result**: `Task<ApiResult<StartCodeSecurityScanResponse, StartCodeSecurityScanError>> StartCodeSecurityScanAsResult(StartCodeSecurityScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartCodeSecurityScanError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -277,6 +290,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateCodeSecurityIntegration(UpdateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateCodeSecurityIntegrationResponse`
+- **Result**: `Task<ApiResult<UpdateCodeSecurityIntegrationResponse, UpdateCodeSecurityIntegrationError>> UpdateCodeSecurityIntegrationAsResult(UpdateCodeSecurityIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCodeSecurityIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -298,6 +312,7 @@ Accessor: `client.Codesecurity` · Source: `src/AmazonInspector/Api/Codesecurity
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateCodeSecurityScanConfiguration(UpdateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateCodeSecurityScanConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateCodeSecurityScanConfigurationResponse, UpdateCodeSecurityScanConfigurationError>> UpdateCodeSecurityScanConfigurationAsResult(UpdateCodeSecurityScanConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCodeSecurityScanConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

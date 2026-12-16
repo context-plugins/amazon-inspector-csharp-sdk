@@ -10,8 +10,9 @@ public record CisTargetStatusFilter
     /// <summary>
     /// The comparison value of the CIS target status filter.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("comparison")]
-    public string Comparison { get; } = "EQUALS";
+    public string Comparison { get; private init; } = "EQUALS";
 
     /// <summary>
     /// The value of the CIS target status filter.

@@ -11,6 +11,7 @@ Accessor: `client.FreetrialinfoApi` · Source: `src/AmazonInspector/Api/Freetria
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetFreeTrialInfo(BatchGetFreeTrialInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetFreeTrialInfoResponse`
+- **Result**: `Task<ApiResult<BatchGetFreeTrialInfoResponse, BatchGetFreeTrialInfoError>> BatchGetFreeTrialInfoAsResult(BatchGetFreeTrialInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetFreeTrialInfoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

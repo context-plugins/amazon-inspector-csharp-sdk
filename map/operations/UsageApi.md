@@ -11,6 +11,7 @@ Accessor: `client.UsageApi` · Source: `src/AmazonInspector/Api/UsageApi.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListUsageTotals(ListUsageTotalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListUsageTotalsResponse`
+- **Result**: `Task<ApiResult<ListUsageTotalsResponse, ListUsageTotalsError>> ListUsageTotalsAsResult(ListUsageTotalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUsageTotalsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

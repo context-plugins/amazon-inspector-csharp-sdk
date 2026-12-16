@@ -11,6 +11,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetFindingDetails(BatchGetFindingDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetFindingDetailsResponse`
+- **Result**: `Task<ApiResult<BatchGetFindingDetailsResponse, BatchGetFindingDetailsError>> BatchGetFindingDetailsAsResult(BatchGetFindingDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetFindingDetailsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Signature**: `DescribeFindings(DescribeFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFindingsError>> DescribeFindingsAsResult(DescribeFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetFindingsReportStatus(GetFindingsReportStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetFindingsReportStatusResponse`
+- **Result**: `Task<ApiResult<GetFindingsReportStatusResponse, GetFindingsReportStatusError>> GetFindingsReportStatusAsResult(GetFindingsReportStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFindingsReportStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListFindingAggregations(ListFindingAggregationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListFindingAggregationsResponse`
+- **Result**: `Task<ApiResult<ListFindingAggregationsResponse, ListFindingAggregationsError>> ListFindingAggregationsAsResult(ListFindingAggregationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFindingAggregationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +88,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListFindings(ListFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListFindingsResponse`
+- **Result**: `Task<ApiResult<ListFindingsResponse, ListFindingsError>> ListFindingsAsResult(ListFindingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -104,6 +109,7 @@ Accessor: `client.Findings` · Source: `src/AmazonInspector/Api/Findings.cs` · 
 - **Signature**: `ListFindingsInspector2FindingsApi(ListFindingsInspector2FindingsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListFindingsInspector2FindingsApiError>> ListFindingsInspector2FindingsApiAsResult(ListFindingsInspector2FindingsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFindingsInspector2FindingsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.Codesnippet` · Source: `src/AmazonInspector/Api/Codesnippet.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetCodeSnippet(BatchGetCodeSnippetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetCodeSnippetResponse`
+- **Result**: `Task<ApiResult<BatchGetCodeSnippetResponse, BatchGetCodeSnippetError>> BatchGetCodeSnippetAsResult(BatchGetCodeSnippetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetCodeSnippetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

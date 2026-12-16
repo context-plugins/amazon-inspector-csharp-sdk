@@ -11,6 +11,7 @@ Accessor: `client.Delegatedadminaccounts` · Source: `src/AmazonInspector/Api/De
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisableDelegatedAdminAccount(DisableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DisableDelegatedAdminAccountResponse`
+- **Result**: `Task<ApiResult<DisableDelegatedAdminAccountResponse, DisableDelegatedAdminAccountError>> DisableDelegatedAdminAccountAsResult(DisableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisableDelegatedAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Delegatedadminaccounts` · Source: `src/AmazonInspector/Api/De
 - **Auth**: `options.Sigv4`
 - **Signature**: `EnableDelegatedAdminAccount(EnableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EnableDelegatedAdminAccountResponse`
+- **Result**: `Task<ApiResult<EnableDelegatedAdminAccountResponse, EnableDelegatedAdminAccountError>> EnableDelegatedAdminAccountAsResult(EnableDelegatedAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableDelegatedAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Delegatedadminaccounts` · Source: `src/AmazonInspector/Api/De
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetDelegatedAdminAccount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetDelegatedAdminAccountResponse`
+- **Result**: `Task<ApiResult<GetDelegatedAdminAccountResponse, GetDelegatedAdminAccountError>> GetDelegatedAdminAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDelegatedAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Delegatedadminaccounts` · Source: `src/AmazonInspector/Api/De
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListDelegatedAdminAccounts(ListDelegatedAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListDelegatedAdminAccountsResponse`
+- **Result**: `Task<ApiResult<ListDelegatedAdminAccountsResponse, ListDelegatedAdminAccountsError>> ListDelegatedAdminAccountsAsResult(ListDelegatedAdminAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDelegatedAdminAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

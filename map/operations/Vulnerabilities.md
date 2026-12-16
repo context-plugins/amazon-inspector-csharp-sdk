@@ -11,6 +11,7 @@ Accessor: `client.Vulnerabilities` · Source: `src/AmazonInspector/Api/Vulnerabi
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchVulnerabilities(SearchVulnerabilitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchVulnerabilitiesResponse`
+- **Result**: `Task<ApiResult<SearchVulnerabilitiesResponse, SearchVulnerabilitiesError>> SearchVulnerabilitiesAsResult(SearchVulnerabilitiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchVulnerabilitiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

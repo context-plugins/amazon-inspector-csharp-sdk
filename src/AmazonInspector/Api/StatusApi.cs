@@ -52,4 +52,30 @@ public sealed class StatusApi
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Batch Get Account Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetAccountStatusResponse"/> of <see cref="BatchGetAccountStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment.
+    /// </remarks>
+    public Task<ApiResult<BatchGetAccountStatusResponse, BatchGetAccountStatusError>> BatchGetAccountStatusAsResult(BatchGetAccountStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/status/batch/get"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetAccountStatusResponse>(),
+            BatchGetAccountStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }
